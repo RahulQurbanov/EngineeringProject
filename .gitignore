@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.task
+
+# Video and participant data
+*.mp4
+*.avi
+*.mov
+face_crops/
+participant_clips/
+raw_datasets/
+
+# Generated output
+*.log
