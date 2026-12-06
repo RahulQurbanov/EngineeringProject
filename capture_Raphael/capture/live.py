@@ -1,15 +1,15 @@
-import argparse
-from pathlib import Path
-import sys
-PACKAGE_ROOT = Path(__file__).resolve().parents[1]
-if str(PACKAGE_ROOT) not in sys.path:
-    sys.path.insert(0, str(PACKAGE_ROOT))
 
+import argparse
 import csv
+import sys
 import time
 from pathlib import Path
 
 import cv2
+
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+if str(PACKAGE_ROOT) not in sys.path:
+    sys.path.insert(0, str(PACKAGE_ROOT))
 
 from camera.webcam import open_camera
 from L2CS.estimator import GazeEstimator
@@ -51,13 +51,10 @@ def frames(camera_index=0, student_id="S01", weights_path=None):
             if current_time < next_sample:
                 continue
 
-            next_sample = current_time + 1.0
-
             height, width = frame.shape[:2]
-
             detection = estimator.estimate_largest_face(frame)
 
-            timestamp = round(current_time - start_time, 3)
+            timestamp = round(time.monotonic() - start_time, 3)
 
             if detection is None:
                 row = {
@@ -72,7 +69,6 @@ def frames(camera_index=0, student_id="S01", weights_path=None):
                 }
             else:
                 yaw, pitch, box = detection
-
                 x1, y1, x2, y2 = box
 
                 x1 = max(0, min(x1, width))
@@ -93,6 +89,10 @@ def frames(camera_index=0, student_id="S01", weights_path=None):
 
             yield row
 
+            # Schedule against the original clock and skip missed slots.
+            elapsed = time.monotonic() - start_time
+            next_sample = start_time + int(elapsed) + 1
+
     finally:
         camera.release()
         cv2.destroyAllWindows()
@@ -100,7 +100,6 @@ def frames(camera_index=0, student_id="S01", weights_path=None):
 
 def main():
     parser = argparse.ArgumentParser()
-
     parser.add_argument("--camera-index", type=int, default=0)
     parser.add_argument("--student-id", default="S01")
     parser.add_argument("--output", default="session.csv")
@@ -132,4 +131,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
