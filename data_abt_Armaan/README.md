@@ -26,6 +26,9 @@ python starter.py abt_dipser      # any ABT name; abt_gaze reports the error in 
 | `starter.py` | minimal grouped cross-validation example for any ABT |
 | `src/` | scripts that built the ABTs (only needed for a rebuild) |
 | `requirements.txt` | full requirements for a rebuild |
+| `ABTs/zoom_prelabels.csv` | gaze-model pre-labels of all Zoom crops for Tamara's review (Trello T8) |
+| `ABTs/time_window_dipser.csv` | DIPSER evaluation of the time rules |
+| `time_rules/` | **time rules** (direction, 5 s smoothing, 10 s episodes, per-student summary), tests, DIPSER evaluation, Zoom gallery reference (`zoom_session.py`) — see `time_rules/README.md` |
 
 ## The ABTs
 
@@ -37,10 +40,13 @@ python starter.py abt_dipser      # any ABT name; abt_gaze reports the error in 
 | `abt_attention` | attention classifier | video frame | 6,241 | `label` (1 = inattentive) | `block` (20) | Mendeley, online-class webcam |
 | `abt_vat` | looking-away state | head, 1 fps | 6,272 | `in_frame` (0 = looking away) | `show` (`split`: train / test) | VideoAttentionTarget, TV and film |
 | `abt_ouc_cge` | class-level attention | 10 s clip | 36 | `engagement` (0, 1, 2) | `clip` | OUC-CGE samples |
+| `abt_zoom` | direction per Zoom tile (the target situation) | tile crop, every 10 s | 1,188 (109 excluded) | `direction` (human-reviewed only, 23 so far), `attentive` | `video_name` (7) | our own Zoom recordings (Tamara) |
 
 Features in `abt_dipser`, `abt_gaze`, `abt_vat` and `abt_ouc_cge` come from our own pipeline (RetinaFace face box,
 L2CS gaze `resnet50_gaze.onnx`, head pose), so a model trained on them runs directly in the live system.
-All videos are sampled at 1 frame per second (GESCAM: every 10th frame, its frame rate is not stated).
+All videos are sampled at 1 frame per second (GESCAM: every 10th frame, its frame rate is not stated; Zoom crops: every 10 s, as labelled).
+
+`abt_zoom` is the only table from the target situation (several students in one Zoom call). Our pipeline finds a face in 94 % of the tile crops (Tamara's Haar screen: 57 %). Only 23 crops have reviewed labels yet, all from two tiles, and they use two left/right conventions; until more are reviewed use it for attentive (forward/down) vs not, split by `video_name`. The raw crops and videos are not in the repo (real, named people).
 
 ## Rules
 
