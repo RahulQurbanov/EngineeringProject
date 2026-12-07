@@ -22,3 +22,7 @@ raw_datasets/
 
 # Generated output
 *.log
+
+# Temporary test CSVs
+capture_Raphael/samples/*_test.csv
+capture_Raphael/samples/t14_live_test.csv
