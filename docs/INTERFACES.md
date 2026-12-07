@@ -52,3 +52,14 @@ Angles are in degrees.
 - Zone labels must use the exact five values listed above.
 - Gaze correction is off by default and is enabled with --correct-gaze.
 - Calibration is required for calibrated zone estimation.
+
+## Decision CSV
+
+Exact header:
+timestamp,student_id,state,zone,attentive
+
+- timestamp: seconds since session start.
+- student_id: anonymous student identifier such as S01.
+- state: visible or face_lost.
+- zone: slides, teacher, notebook, phone, other, or unknown.
+- attentive: attention decision produced by the decision layer.
