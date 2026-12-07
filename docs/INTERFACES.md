@@ -63,3 +63,61 @@ timestamp,student_id,state,zone,attentive
 - state: visible or face_lost.
 - zone: slides, teacher, notebook, phone, other, or unknown.
 - attentive: attention decision produced by the decision layer.
+
+## Zoom Gallery Extension (7 December)
+
+### Session CSV extension
+
+Optional additional column:
+
+person_present
+
+- person_present: 1 if a human person is visible in the tile; 0 if the tile is empty or shows only an avatar.
+- face_present remains separate: 1 if a face is detected; 0 otherwise.
+- A person may be present even when face_present=0.
+- A tile with person_present=0 must not be counted as an inattentive student.
+
+Extended header when person_present is included:
+
+timestamp,student_id,face_present,pred_gaze_yaw,pred_gaze_pitch,face_w_rel,face_cx_rel,face_cy_rel,person_present
+
+### Decision CSV extension
+
+Extended header:
+
+timestamp,student_id,state,zone,attentive,direction,attentive_smoothed,in_episode,status
+
+Additional fields:
+
+- attentive: binary decision; 1 = attentive, 0 = not attentive.
+- direction: forward, down, left, right, up, away, or not_visible.
+- attentive_smoothed: binary time-rule decision; 1 = attentive, 0 = not attentive.
+- in_episode: 1 when the student is currently in an inattentive episode; otherwise 0.
+- status: attentive, looking_away, inattentive, or not_visible.
+
+Time-rule behaviour:
+
+- Forward or down (writing) is attentive.
+- Looking sideways, up, or away becomes inattentive only after 10 or more continuous seconds.
+- Short glances are ignored.
+- Camera off / no person visible is not_visible and is never counted as inattentive.
+
+### Episodes CSV
+
+Exact header:
+
+student_id,start,end,duration_s
+
+- One row per detected inattentive episode.
+- start and end are seconds since session start.
+- duration_s is episode duration in seconds.
+
+### Summary CSV
+
+Proposed header (requires team approval):
+
+student_id,attentive_percent,inattentive_episode_count,time_not_visible_s
+
+- attentive_percent: percentage of visible time classified as attentive.
+- inattentive_episode_count: number of inattentive episodes.
+- time_not_visible_s: total time the student was not visible.
