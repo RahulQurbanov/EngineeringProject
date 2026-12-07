@@ -159,8 +159,15 @@ def frames(camera_index=0, student_id="S01", weights_path=None):
             height, width = frame.shape[:2]
 
             # Detect every face, not only the largest one.
+                        #            # Detect every face and measure processing time.
+            processing_start = time.perf_counter()
             detections = estimator.estimate_faces(frame)
+            processing_ms = (
+                time.perf_counter() - processing_start
+            ) * 1000
 
+            print(f"Processing time: {processing_ms:.1f} ms")
+            print(f"Detected faces: {len(detections)}")
             print(f"Detected faces: {len(detections)}")
 
             # Draw detection boxes for visual verification.
