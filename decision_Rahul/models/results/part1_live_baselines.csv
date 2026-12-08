@@ -1,0 +1,6 @@
+baseline,balanced_acc,macro_f1,median_threshold_deg
+"whole-session median (offline, not possible live)",0.724,0.696,8.0
+median of first 10 s,0.635,0.637,23.0
+median of first 30 s,0.633,0.632,17.0
+median of first 60 s,0.611,0.606,17.0
+"running median (all past seconds, from 10 s)",0.635,0.628,14.0
