@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn>=1.3
+matplotlib
+joblib
+tabulate
+streamlit
+# capture_Raphael additionally needs its own packages (opencv-python, mediapipe, l2cs / onnxruntime, ...): see that folder

@@ -1,0 +1,2 @@
+rows,balanced_acc_smoothed,balanced_acc_unsmoothed,predicted_attentive,experts_attentive,episodes,recall_less_attentive_time_in_episodes,precision_episode_time_that_experts_call_less_attentive,base_rate_less_attentive
+1118,0.568,0.595,0.92,0.69,2,0.06,0.92,0.31

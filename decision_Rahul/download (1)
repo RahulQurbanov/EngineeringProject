@@ -1,0 +1,4 @@
+# runs and caches of this folder
+runs/
+__pycache__/
+*.pyc

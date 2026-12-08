@@ -1,0 +1,10 @@
+method,k,mean,min,max
+RF global (unseen),0,0.222,0.0,0.8
+RF global + calibration,1,0.408,0.067,1.0
+RF global + calibration,2,0.461,0.0,1.0
+RF global + calibration,3,0.472,0.033,1.0
+RF global + calibration,5,0.472,0.067,1.0
+kNN own calibration,1,0.428,0.0,1.0
+kNN own calibration,2,0.506,0.0,1.0
+kNN own calibration,3,0.494,0.0,1.0
+kNN own calibration,5,0.514,0.067,1.0
