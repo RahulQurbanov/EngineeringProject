@@ -1,0 +1,5 @@
+Feature,Count,% Miss,Card.,Mode,Mode Freq,Mode %,2nd Mode,2nd Mode Freq,2nd Mode %
+face_present,1188,0.0,2,1,1117,94.02,0,71,5.98
+crop_w,1188,0.0,7,384,600,50.51,320,312,26.26
+direction,23,98.06,5,Forward,7,30.43,Left,7,30.43
+attentive,22,98.15,2,0.0,12,54.55,1.0,10,45.45

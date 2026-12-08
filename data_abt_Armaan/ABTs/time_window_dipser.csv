@@ -1,0 +1,13 @@
+method,window_s,balanced_accuracy,01,02,03,04,05,n_episodes
+"raw direction, no smoothing",0,0.578,0.494,0.576,0.976,0.552,0.514,
+majority smoothing,3,0.56,0.494,0.544,0.806,0.512,0.527,
+majority smoothing,5,0.547,0.492,0.534,0.478,0.492,0.52,
+majority smoothing,10,0.525,0.49,0.503,0.491,0.489,0.503,
+majority smoothing,15,0.52,0.49,0.503,0.489,0.483,0.506,
+majority smoothing,30,0.498,0.49,0.503,0.489,0.483,0.456,
+majority smoothing,60,0.485,0.49,0.503,0.489,0.483,0.429,
+episodes (smooth 5 s),5,0.535,0.5,0.5,0.5,0.486,0.543,5.0
+episodes (smooth 5 s),10,0.527,0.5,0.5,0.5,0.5,0.563,2.0
+episodes (smooth 5 s),15,0.513,0.5,0.5,0.5,0.5,0.527,1.0
+episodes (smooth 5 s),30,0.5,0.5,0.5,0.5,0.5,0.5,0.0
+episodes (smooth 5 s),60,0.5,0.5,0.5,0.5,0.5,0.5,0.0
