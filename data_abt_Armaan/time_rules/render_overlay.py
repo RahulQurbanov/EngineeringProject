@@ -43,6 +43,8 @@ def main():
     rects = tiles(json.loads(Path(a.layouts).read_text())[a.layout_name or Path(a.video).name])
     sid = {f"S{i + 1:02d}": t for i, t in enumerate(rects)}          # same numbering as zoom_session.py
     dec = pd.read_csv(a.decisions).sort_values("timestamp")
+    if "attentive_smoothed" not in dec:                              # decision.csv from decision_Rahul/run_demo.py
+        dec["attentive_smoothed"] = dec["attentive"]
     # seconds the student has been away so far (for the label)
     dec["away_run"] = 0.0
     for s, g in dec.groupby("student_id"):
@@ -67,7 +69,7 @@ def main():
         t = n / fps
         while k + 1 < len(times) and times[k + 1] <= t + 1e-6:
             k += 1
-        if times and times[k] <= t + 1e-6:
+        if times and times[k] <= t + 1e-6 and t - times[k] <= 2.0:      # no decision for this part of the video: draw nothing
             for r in by_t[times[k]].itertuples():
                 if r.student_id not in sid:
                     continue

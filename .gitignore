@@ -26,3 +26,11 @@ raw_datasets/
 # Temporary test CSVs
 capture_Raphael/samples/*_test.csv
 capture_Raphael/samples/t14_live_test.csv
+
+# Local test videos and their outputs (real people)
+capture_Raphael/zoom_local/
+zoom_local/
+*.jpg
+*.jpeg
+*.png
+!*/results/*.png
