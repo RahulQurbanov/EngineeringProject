@@ -77,3 +77,24 @@ Download links: DIPSER https://www.scidb.cn/en/detail?dataSetId=7856c716c0cc4589
 MPIIFaceGaze doi:10.18419/DARUS-3240 · Mendeley v3 https://data.mendeley.com/datasets/smzggbnkd2/3 ·
 GESCAM https://data.mendeley.com/datasets/76s5pymmp3/1 · VideoAttentionTarget https://github.com/ejcgt/attention-target-detection ·
 OUC-CGE https://osf.io/ (high aw2kp, mid dnex8, low xcwj8).
+
+## T4 - Gaze Estimation Inference Test
+
+Implemented ONNX ResNet50 gaze inference with RetinaFace face detection.
+Extracted features include predicted gaze yaw and pitch, head pose, face bounding boxes and detection confidence.
+
+### Local test
+- Input: 10-second webcam recording
+- Frames reported: 291
+- Videos processed: 1
+- Two faces detected in the first sampled frame
+- Numeric gaze yaw and pitch predictions successfully exported.
+
+### Reproduction
+Run from this directory with the virtual environment activated:
+
+python -m src.extract_features video .\test_videos .\results\t4_test_gaze.csv --fps 2
+
+### Evidence and limitation
+Sample predictions: evidence/t4_test_gaze_sample.csv
+This smoke test verifies inference execution, not gaze accuracy. Accuracy evaluation requires labelled ground-truth data.

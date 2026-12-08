@@ -3,3 +3,5 @@ results/
 models/
 __pycache__/
 *.zip
+
+test_videos/
