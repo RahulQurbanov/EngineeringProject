@@ -107,34 +107,55 @@ def detect_faces(det, img, min_face):
 
 
 class StudentTracker:
-    """Follows faces by position; each track = one student (S01, S02, ...)."""
-    def __init__(self, keep_s):
-        self.keep_s, self.tracks, self.next = keep_s, {}, 1
+    """Follows faces by position; each confirmed track = one student (S01, S02, ...).
+
+    - a face becomes a student only after it was seen `confirm` times (stray detections - posters, reflections,
+      someone walking past - never become students)
+    - a face is matched to the nearest track within `radius` x face size (people move, lean in to write, turn)
+    - with one face and one student on screen they are always the same person (laptop webcam)
+    - a tentative face not seen again within `tentative_s` is forgotten; a student is dropped after `keep_s`
+    """
+    def __init__(self, keep_s, confirm=3, radius=1.5, tentative_s=3.0):
+        self.keep_s, self.confirm, self.radius, self.tentative_s = keep_s, confirm, radius, tentative_s
+        self.all, self.next, self.next_key = {}, 1, 0
+
+    @property
+    def tracks(self):
+        return {tr["sid"]: tr for tr in self.all.values() if tr["sid"]}
 
     def update(self, boxes, t):
-        free = dict(self.tracks)
+        free = dict(self.all)
         assigned, jumped = {}, 0
+        confirmed = [k for k, tr in free.items() if tr["sid"]]
         for b in boxes:
             cx, cy, s = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, max(b[2] - b[0], b[3] - b[1])
             best, bd = None, None
-            for sid, tr in free.items():
-                d = np.hypot(cx - tr["cx"], cy - tr["cy"])
-                if d <= 0.6 * max(s, tr["s"]) and (bd is None or d < bd):
-                    best, bd = sid, d
+            if len(boxes) == 1 and len(confirmed) == 1 and confirmed[0] in free:
+                best = confirmed[0]                                    # one person, one student: same person
+            else:
+                for k, tr in free.items():
+                    d = np.hypot(cx - tr["cx"], cy - tr["cy"])
+                    if d <= self.radius * max(s, tr["s"]) and (bd is None or d < bd or (tr["sid"] and not free[best]["sid"])):
+                        best, bd = k, d
             if best is None:
-                best = f"S{self.next:02d}"
-                self.next += 1
+                best, self.next_key = f"_k{self.next_key}", self.next_key + 1
+                self.all[best] = dict(sid=None, hits=0)
                 jumped += 1
             else:
                 free.pop(best)
-            self.tracks[best] = dict(cx=cx, cy=cy, s=s, box=b, seen=t)
-            assigned[best] = b
-        for sid in [k for k, tr in self.tracks.items() if t - tr["seen"] > self.keep_s]:
-            del self.tracks[sid]                                    # gone for good
+            tr = self.all[best]
+            tr.update(cx=cx, cy=cy, s=s, box=b, seen=t, hits=tr["hits"] + 1)
+            if tr["sid"] is None and tr["hits"] >= self.confirm:
+                tr["sid"], self.next = f"S{self.next:02d}", self.next + 1
+            if tr["sid"]:
+                assigned[tr["sid"]] = b
+        for k in [k for k, tr in self.all.items()
+                  if t - tr["seen"] > (self.keep_s if tr["sid"] else self.tentative_s)]:
+            del self.all[k]                                            # gone for good
         changed = len(boxes) >= 3 and jumped >= 0.5 * len(boxes)
-        if changed:                                                 # Zoom re-arranged the screen: the old positions
-            for sid in [k for k in self.tracks if k not in assigned]:   # are meaningless, so drop them (not "away")
-                del self.tracks[sid]
+        if changed:                                                    # Zoom re-arranged the screen: the old positions
+            for k in [k for k, tr in self.all.items() if tr["seen"] != t]:   # are meaningless, so drop them (not "away")
+                del self.all[k]
         return assigned, changed
 
 

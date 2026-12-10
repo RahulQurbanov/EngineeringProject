@@ -48,7 +48,9 @@ def show_live_results():
     # ---- attention now, per student
     dec = dec.sort_values("timestamp")
     dec["dt"] = dec.groupby("student_id")["timestamp"].diff().fillna(0).clip(upper=3)
-    now = dec.groupby("student_id").tail(1).set_index("student_id")
+    last = dec.groupby("student_id").timestamp.max()
+    current = last[last >= dec.timestamp.max() - 5].index          # still on screen (seen in the last 5 s)
+    now = dec.groupby("student_id").tail(1).set_index("student_id").loc[current]
     vis = dec[dec.status != "not_visible"]
     att = vis[vis.attentive_smoothed == 1].groupby("student_id").dt.sum()
     tot = vis.groupby("student_id").dt.sum()
@@ -61,7 +63,7 @@ def show_live_results():
         "seen for (s)": dec.groupby("student_id").dt.sum().reindex(now.index).round(0).astype(int),
     })
     c1, c2, c3 = st.columns(3)
-    c1.metric("Students", len(now))
+    c1.metric("Students on screen now", len(now), help="Students seen in the last 5 seconds")
     c2.metric("Attentive now", int((now.status == "attentive").sum()))
     c3.metric("In an inattention episode", int((now.status == "inattentive").sum()))
     st.subheader("Attention now")
