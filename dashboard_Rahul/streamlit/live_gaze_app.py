@@ -67,7 +67,7 @@ def show_live_results():
     c2.metric("Attentive now", int((now.status == "attentive").sum()))
     c3.metric("In an inattention episode", int((now.status == "inattentive").sum()))
     st.subheader("Attention now")
-    st.dataframe(table, use_container_width=True)
+    st.dataframe(table, width="stretch")
 
     # ---- class attention over time
     v = dec[dec.status != "not_visible"].copy()
@@ -88,7 +88,7 @@ def show_live_results():
                 main = det[det.face_id == 0].sort_values("frame").tail(600)
                 st.line_chart(main.set_index("frame")[["gaze_yaw", "gaze_pitch", "head_yaw", "head_pitch"]], height=300)
                 st.dataframe(det[["frame", "student_id", "face_conf", "gaze_yaw", "gaze_pitch", "head_yaw", "head_pitch"]]
-                             .tail(10).iloc[::-1], use_container_width=True, hide_index=True)
+                             .tail(10).iloc[::-1], width="stretch", hide_index=True)
     st.caption("Refreshes every second. After the session, open live_session_*.csv in dashboard_Rahul/streamlit/app.py "
                "('Run from session.csv') for the full per-student report.")
 

@@ -102,8 +102,8 @@ with right:
     st.pyplot(zone_bar(ov["zone_seconds"]))
 
 # ------------------------------------------------------------------ 6. the tables and the downloads
-st.subheader("Per-student summary"); st.dataframe(summ_c, use_container_width=True)
-st.subheader("Inattention episodes"); st.dataframe(eps_c if len(eps_c) else pd.DataFrame({"info": ["no episode found"]}), use_container_width=True)
+st.subheader("Per-student summary"); st.dataframe(summ_c, width="stretch")
+st.subheader("Inattention episodes"); st.dataframe(eps_c if len(eps_c) else pd.DataFrame({"info": ["no episode found"]}), width="stretch")
 cols = ["timestamp", "student_id", "state", "zone", "attentive", "direction", "status", "in_episode"]
 b1, b2, b3 = st.columns(3)
 b1.download_button("Download decision.csv", dec_c[cols].to_csv(index=False), "decision.csv", "text/csv")
