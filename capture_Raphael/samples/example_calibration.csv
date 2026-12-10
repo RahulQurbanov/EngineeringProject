@@ -1,0 +1,6 @@
+student_id,zone,pred_gaze_yaw,pred_gaze_pitch
+S01,slides,1.2,-2.1
+S01,teacher,14.0,3.5
+S01,notebook,-8.2,22.4
+S01,phone,-17.5,31.0
+S01,other,28.1,-11.2
