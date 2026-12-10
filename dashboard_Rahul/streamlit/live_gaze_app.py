@@ -37,7 +37,7 @@ def read(path):
 def show_live_results():
     dpath = newest("live_decisions_*.csv")
     if dpath is None:
-        st.info("Waiting for the webcam demo to start (python capture_Raphael/capture/live_onnx_demo.py) ...")
+        st.info("Waiting for a live run to start: python data_abt_Armaan/time_rules/live_zoom.py --screen (Zoom) or --camera 0, or python capture_Raphael/capture/live_onnx_demo.py (webcam) ...")
         return
     dec = read(dpath)
     st.caption(f"Session: {dpath.name}")

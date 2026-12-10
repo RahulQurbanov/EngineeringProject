@@ -29,6 +29,7 @@ Automatic mode, how it works and its limits:
   - faces in a shared slide or photo are also faces: use --region to grab only the gallery / webcam strip.
 """
 import argparse
+import csv
 import json
 import sys
 import time
@@ -194,6 +195,9 @@ def main():
     ap.add_argument("--duration", type=float, default=None)
     ap.add_argument("--record", action="store_true", help="also write <out>_overlay.mp4")
     ap.add_argument("--no-window", action="store_true", help="headless test (implies --record)")
+    ap.add_argument("--no-live-csv", action="store_true",
+                    help="do not write data_abt_Armaan/results/live_decisions_<time>.csv while running "
+                         "(that file feeds the live dashboard, dashboard_Rahul/streamlit/live_gaze_app.py)")
     for k, v in TimeRules().__dict__.items():
         ap.add_argument(f"--{k.replace('_', '-')}", type=float, default=v)
     a = ap.parse_args()
@@ -215,6 +219,16 @@ def main():
     students = StudentTracker(a.keep_s)
     away, last_t, state, sess_rows = {}, {}, {}, []
     writer, t0, changed_until = None, time.monotonic(), -1
+    live = None                                                  # live_decisions_<time>.csv for the live dashboard
+    if not a.no_live_csv:
+        res = Path(__file__).resolve().parents[1] / "results"
+        res.mkdir(parents=True, exist_ok=True)
+        live_path = res / f"live_decisions_{time.strftime('%Y%m%d_%H%M%S')}.csv"
+        live = open(live_path, "w", newline="")
+        live_w = csv.DictWriter(live, fieldnames=["timestamp", "student_id", "direction", "attentive_raw",
+                                                  "attentive_smoothed", "in_episode", "status"], extrasaction="ignore")
+        live_w.writeheader()
+        print(f"live dashboard file: {live_path}")
     print("automatic students" if fixed is None else f"{len(fixed)} fixed tiles", "- press q in the window to stop")
 
     while True:
@@ -260,6 +274,8 @@ def main():
         for row, b in rows:
             sess_rows.append(row)
             d = rules_tracker.update(row)
+            if live:
+                live_w.writerow(d)
             s = row["student_id"]
             dt = 0 if s not in last_t else t - last_t[s]
             away[s] = away.get(s, 0.0) + dt if d["attentive_smoothed"] == 0 else 0.0
@@ -270,6 +286,8 @@ def main():
             else:
                 p0, p1 = (int(b[0]) + 3, int(b[1]) + 3), (int(b[2]) - 3, int(b[3]) - 3)
             draw_box(shown, p0, p1, f"{s} {d['direction']}" + (f" {away[s]:.0f}s" if away[s] else ""), d["status"])
+        if live:
+            live.flush()
         n_vis = sum(1 for r, _ in rows if r["face_present"])
         msg = f"t = {t:5.1f} s   students {len(rows)} (faces {n_vis})   episode after {rules.on_s:.0f} s   q = stop"
         if t < changed_until:
@@ -284,6 +302,8 @@ def main():
             cv2.imshow("Live attention (q = stop)", shown)
             if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
+    if live:
+        live.close()
     if writer:
         writer.release()
     cv2.destroyAllWindows()

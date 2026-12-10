@@ -25,8 +25,11 @@ and, afterwards, a per-student summary (% attentive, episodes and their times) a
 
 ## Install (once)
 
+Needs **Python 3.10 or newer** (3.12 recommended; macOS's built-in 3.9 cannot install `uniface`).
+
 ```bash
-python3 -m venv .venv && source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python3.12 -m venv .venv && source .venv/bin/activate        # Windows: py -3.12 -m venv .venv && .venv\Scripts\activate
+pip install --upgrade pip
 pip install -r capture_Raphael/requirements.txt -r decision_Rahul/requirements.txt
 python data_abt_Armaan/download_gaze_model.py                 # -> data_abt_Armaan/models/resnet50_gaze.onnx (95 MB)
 ```
@@ -40,25 +43,37 @@ python decision_Rahul/AttentionDecider/test_decider.py         # -> all 44 check
 
 ## Run the demo
 
+Use **two Terminal windows**, both in the repo folder with `source .venv/bin/activate`:
+window 1 runs the camera or Zoom capture, window 2 the live dashboard (open http://localhost:8501).
+
+**Everyone looks straight at the screen for the first minute.** The first 60 s set each student's own
+"straight ahead"; looking down or away during them makes later directions wrong (e.g. false "up").
+
 ```bash
 MODEL=data_abt_Armaan/models/resnet50_gaze.onnx
 
-# A. Live webcam + live dashboard (two terminals)
-python capture_Raphael/capture/live_onnx_demo.py               # window with coloured boxes, Q = stop
-streamlit run dashboard_Rahul/streamlit/live_gaze_app.py       # status per student, refreshes every second
+# Window 1 - pick one:
+python data_abt_Armaan/time_rules/live_zoom.py --screen --model $MODEL --record --out runs/zoom_live   # A. live Zoom call (gallery view)
+python data_abt_Armaan/time_rules/live_zoom.py --camera 0 --model $MODEL --out runs/webcam            # B. webcam, several people
+python capture_Raphael/capture/live_onnx_demo.py                                                     # C. webcam (Hicham's demo, gaze arrows)
+python data_abt_Armaan/time_rules/live_zoom.py --video my_zoom_recording.mp4 --model $MODEL --record --out runs/zoom_rec   # D. a recording
 
-# B. A Zoom call: automatic students, no tile layout needed
-python data_abt_Armaan/time_rules/live_zoom.py --screen --model $MODEL --record --out runs/zoom_live           # live from the screen
-python data_abt_Armaan/time_rules/live_zoom.py --video my_zoom_recording.mp4 --model $MODEL --record --out runs/zoom_rec
-python data_abt_Armaan/time_rules/live_zoom.py --camera 0 --model $MODEL                                          # webcam, same rules
+# Window 2 - live dashboard (status per student, refreshes every second, follows the newest run):
+streamlit run dashboard_Rahul/streamlit/live_gaze_app.py
 
-# C. Full report afterwards: open the *_session.csv in the dashboard ("Run from session.csv")
+# Afterwards - full report: "Run from session.csv" and upload runs/<name>_session.csv
 streamlit run dashboard_Rahul/streamlit/app.py
 ```
 
-macOS: the first `--screen` run asks to allow Terminal under System Settings > Privacy & Security > Screen Recording.
+Press **q** in the camera window to stop; that writes `<out>_session / _decisions / _episodes / _summary.csv`
+(and `_overlay.mp4` with `--record`). Ctrl+C stops the dashboard.
+
+macOS: the first `--screen` run asks to allow Terminal under System Settings > Privacy & Security > Screen Recording
+(and the first camera run under Camera); allow it and run the command again.
 Use `--region x,y,w,h` to watch only the Zoom gallery (faces in a shared slide would otherwise count as students).
 Time-rule settings are command-line options on every tool (`--on-s 15`, `--side-deg 25`, ...); defaults = the agreed rules.
+
+All 7 of Tamara's Zoom recordings have been run through the pipeline: `experiments_Tamara/zoom_eval/README.md`.
 
 ## Rules for the repo
 
@@ -73,7 +88,8 @@ Time-rule settings are command-line options on every tool (`--on-s 15`, `--side-
 | Data, ABTs, time rules (+ DIPSER evidence for 10 s) | done, tested |
 | Decision layer, dashboards | done, 44 checks pass |
 | Live webcam demo with time rules (ONNX) | done, tested on a recording; to be tried on each laptop camera |
-| Zoom: automatic students (`live_zoom.py`) | done, tested on recordings; `--screen` still to try on a real call |
-| Original L2CS path (`capture/live.py`) | works with the optional L2CS packages; the demo uses ONNX (one model everywhere) |
+| Zoom: automatic students (`live_zoom.py`), live dashboard while it runs | done, tested on recordings; `--screen` still to try on a real call |
+| All 7 Zoom recordings through the pipeline | done: 91 students, results in `experiments_Tamara/results/zoom_runs/` |
+| Original L2CS path (`capture/live.py`, `run_demo.py --source live`) | not part of the demo; the demo uses ONNX everywhere |
 | Scripted session, direction labels, lighting results | **Tamara: open** (`experiments_Tamara/README.md`) |
 | Known limits | IDs follow screen positions (a reshuffled gallery can swap IDs); looking down cannot tell writing from a phone |
