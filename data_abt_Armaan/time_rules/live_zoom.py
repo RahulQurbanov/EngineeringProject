@@ -11,6 +11,8 @@ with a webcam strip, speaker view). A fixed layout from layouts.json can still b
   python time_rules/live_zoom.py --screen --region 0,80,1440,800 ...     # only this part of the screen (pixels)
   # a recording, played as if it were live (same code path; good for rehearsing the demo)
   python time_rules/live_zoom.py --video test_online_video.mov --model ../models/resnet50_gaze.onnx
+  # the laptop webcam (one or more people in front of it), same model and rules
+  python time_rules/live_zoom.py --camera 0 --model ../models/resnet50_gaze.onnx
   # fixed tiles instead of automatic students
   python time_rules/live_zoom.py --video online_005.mp4 --layout-file layouts.json --layout-name online_005.mp4 ...
 
@@ -57,6 +59,18 @@ class ScreenSource:
 
     def read(self):
         return np.ascontiguousarray(np.array(self.sct.grab(self.box))[:, :, :3])
+
+
+class CameraSource:
+    """A webcam (one or several people in front of it)."""
+    def __init__(self, index):
+        self.cap = cv2.VideoCapture(index)
+        if not self.cap.isOpened():
+            sys.exit(f"Could not open camera {index}")
+
+    def read(self):
+        ok, frame = self.cap.read()
+        return frame if ok else None
 
 
 class VideoSource:
@@ -147,6 +161,7 @@ def main():
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--screen", action="store_true")
     src.add_argument("--video")
+    src.add_argument("--camera", type=int, default=None, help="webcam index (0 = built-in camera)")
     ap.add_argument("--region", default=None, help="x,y,w,h of the part of the screen to watch (pixels)")
     ap.add_argument("--monitor", type=int, default=1)
     ap.add_argument("--layout-file", default=None, help="fixed tiles instead of automatic students")
@@ -169,7 +184,8 @@ def main():
         fixed = tiles(json.loads(Path(a.layout_file).read_text())[name])
         tile_sid = {t: f"S{i + 1:02d}" for i, t in enumerate(fixed)}
     region = [int(v) for v in a.region.split(",")] if a.region else None
-    source = VideoSource(a.video) if a.video else ScreenSource(region, a.monitor)
+    source = (VideoSource(a.video) if a.video else CameraSource(a.camera) if a.camera is not None
+              else ScreenSource(region, a.monitor))
 
     from uniface import RetinaFace
     det, gaze = RetinaFace(), Gaze(a.model)
