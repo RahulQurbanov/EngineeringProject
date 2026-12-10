@@ -32,5 +32,13 @@ capture_Raphael/zoom_local/
 zoom_local/
 *.jpg
 *.jpeg
-*.png
-!*/results/*.png
+
+# Tamara: raw videos, crops and participant clips stay local (real, named people); figures (.png) and result CSVs are fine
+experiments_Tamara/**/data/
+experiments_Tamara/**/videos/
+experiments_Tamara/**/crops/
+# live demo outputs
+data_abt_Armaan/results/
+decision_Rahul/runs/*
+!decision_Rahul/runs/demo/
+runs/

@@ -1,6 +1,6 @@
 # decision_Rahul
 
-The decision layer: session CSV in, decisions + episodes + summary out. Formats: `docs/INTERFACES.md` (the docs are uploaded separately, see `HOW_TO_UPLOAD.md`; the formats are also visible in `AttentionDecider/demo_data/`).
+The decision layer: session CSV in, decisions + episodes + summary out. Formats: `docs/INTERFACES.md` (examples in `AttentionDecider/demo_data/`).
 
 ## Files and what is inside
 
@@ -18,7 +18,7 @@ The decision layer: session CSV in, decisions + episodes + summary out. Formats:
 | `models/train_models.py` | all experiments and model training on Armaan's ABTs: `part1`, `live`, `part2`, `gaze`, `all` | experiments |
 | `models/evaluate_time_rules.py` | how the time rules agree with the experts on DIPSER, plus a settings sweep | time rules |
 | `models/*.joblib` | `gaze_correction.joblib` (optional correction); `attention_rule*.joblib` = the retired threshold rules, kept for comparison | |
-| `models/results/` | result tables and plots (`docs/RAHUL_RESULTS.md` explains them) | |
+| `models/results/` | result tables and plots | |
 
 ## Install and run (from the repo root)
 
@@ -50,4 +50,4 @@ The code finds the repo root (the folder that contains `decision_Rahul/`) and Ar
 
 - `Could not find the repo root`: run from inside the repo, or set `REPO_ROOT`.
 - `Could not find Armaan's ABT files`: set `ABT_DIR=<folder that contains abt_dipser.csv>`.
-- `No capture/live.py found`: Raphael's branch is not merged yet; use `--source replay`, or see `HOW_TO_UPLOAD.md` for trying his branch without merging.
+- `No capture/live.py found`: Hicham's capture is in `capture_Raphael/capture/live.py` (needs the optional L2CS packages); otherwise use `--source replay`, or the ONNX live demo `capture_Raphael/capture/live_onnx_demo.py`.

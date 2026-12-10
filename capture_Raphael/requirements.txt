@@ -1,7 +1,14 @@
-﻿numpy
+# ONNX path (used by the demo, live_onnx_demo.py and live_zoom.py) - this is all you need for the demo
+numpy
 opencv-python
-torch
-torchvision
-l2cs
-ultralytics
-mediapipe
+onnxruntime
+uniface
+pandas
+mss              # screen capture for live_zoom.py --screen
+# model: python data_abt_Armaan/download_gaze_model.py   (resnet50_gaze.onnx)
+
+# Optional: the original L2CS path (capture/live.py, calibration/record_calibration.py)
+# torch
+# torchvision
+# l2cs @ git+https://github.com/edavalosanaya/L2CS-Net.git@main     (not on PyPI)
+# weights: L2CSNet_gaze360.pkl, set L2CS_WEIGHTS=/path/to/file

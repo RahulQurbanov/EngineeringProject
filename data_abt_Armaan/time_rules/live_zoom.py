@@ -177,6 +177,7 @@ def main():
         ap.add_argument(f"--{k.replace('_', '-')}", type=float, default=v)
     a = ap.parse_args()
     rules = TimeRules(**{k: getattr(a, k) for k in TimeRules().__dict__})
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 
     fixed = None
     if a.layout_file:

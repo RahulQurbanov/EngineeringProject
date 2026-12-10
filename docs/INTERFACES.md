@@ -114,10 +114,20 @@ student_id,start,end,duration_s
 
 ### Summary CSV
 
-Proposed header (requires team approval):
+Exact header (what `attention_time.summarize()` writes; agreed 10 December):
 
-student_id,attentive_percent,inattentive_episode_count,time_not_visible_s
+student_id,visible_s,not_visible_s,attentive_pct,n_episodes,longest_episode_s,episode_time_s,episode_times
 
-- attentive_percent: percentage of visible time classified as attentive.
-- inattentive_episode_count: number of inattentive episodes.
-- time_not_visible_s: total time the student was not visible.
+- visible_s: seconds the student was visible (face, or a person in the tile).
+- not_visible_s: seconds with the camera off / empty tile (never counted as inattentive).
+- attentive_pct: percentage of the visible time that was attentive (after 5 s smoothing).
+- n_episodes: number of inattentive episodes (at least on_s seconds, default 10 s).
+- longest_episode_s, episode_time_s: longest episode and total episode time in seconds.
+- episode_times: "start-end s" of every episode, separated by "; ".
+
+## Live demo files (10 December)
+
+`capture_Raphael/capture/live_onnx_demo.py` and `data_abt_Armaan/time_rules/live_zoom.py` write the session CSV above
+(plus `tile_id` in live_zoom), the decision CSV of the time rules (`timestamp, student_id, direction, attentive_raw,
+attentive_smoothed, in_episode, status`), the episodes CSV and the summary CSV. One model everywhere:
+`resnet50_gaze.onnx` (pitch < 0 = looking down).

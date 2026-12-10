@@ -1,3 +1,0 @@
-timestamp,student_id,face_present,pred_gaze_yaw,pred_gaze_pitch,face_w_rel,face_cx_rel,face_cy_rel
-0.0,S01,1,2.4,-1.7,0.31,0.51,0.48
-1.0,S01,0,,,,,
