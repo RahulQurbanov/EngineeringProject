@@ -47,8 +47,9 @@ python experiments_Tamara/end_to_end/test_time_rules_tamara.py  # -> 6/6 passed
 Use **two Terminal windows**, both in the repo folder with `source .venv/bin/activate`:
 window 1 runs the camera or Zoom capture, window 2 the live dashboard (open http://localhost:8501).
 
-**Everyone looks straight at the screen for the first minute.** The first 60 s set each student's own
-"straight ahead"; looking down or away during them makes later directions wrong (e.g. false "up").
+Directions are measured from the raw gaze angles, which assumes the camera sits on top of the screen (normal
+laptop / Zoom). If a camera is off to the side, add `--baseline-s 60`: each student's straight-ahead is then learned
+from their first 60 visible seconds (everyone should look at the screen during that minute).
 
 ```bash
 MODEL=data_abt_Armaan/models/resnet50_gaze.onnx

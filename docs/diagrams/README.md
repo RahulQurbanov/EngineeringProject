@@ -7,4 +7,4 @@
 | 4.2 State machine (attention status of one student) | `fig_4_2_state_machine.png` | `state.dot` | `dot -Tpng -Gdpi=220 state.dot -o fig_4_2_state_machine.png` |
 
 The diagrams follow the code on `integration`: `data_abt_Armaan/time_rules/live_zoom.py` and `attention_time.py`
-(default rules: 60 s baseline, 5 s majority, episode after 10 s, ends after 5 s).
+(default rules: raw angles, optional 60 s personal baseline, 5 s majority, episode after 10 s, ends after 5 s).

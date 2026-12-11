@@ -45,6 +45,8 @@ def session(events, sid="S01", step=1.0, base=BASE, baseline_s=70):
             t += step
     return pd.DataFrame(rows)
 def run(df, calib=None, **kw):
+    # these sessions put the student's straight-ahead at (10, -5), so they test the personal-baseline mode (60 s)
+    kw.setdefault("rules", TimeRules(baseline_s=60))
     return AttentionDecider(**kw).process_session(df, calib)
 def after(dec, t0):
     return dec[dec.timestamp >= t0]
@@ -75,7 +77,7 @@ dec, eps, summ = run(session([("up", 25), ("forward", 40)], step=1.3))
 check("works with real timestamps at 1.3 s per row (capture speed on a CPU)", len(eps) == 1 and 23 <= eps.duration_s.iloc[0] <= 29)
 dec, eps, summ = run(session([("forward", 30)], step=1.0)); d2 = dec.copy(); d2.loc[d2.index[100:], "timestamp"] += 600
 check("a gap in the timestamps counts only max_gap_s (3 s)", dec.dt.max() <= 3.0)
-dec, eps, summ = run(session([("up", 25), ("forward", 40)]), rules=TimeRules(pitch_sign=-1))
+dec, eps, summ = run(session([("up", 25), ("forward", 40)]), rules=TimeRules(pitch_sign=-1, baseline_s=60))
 check("pitch_sign = -1 turns the pitch convention around (up becomes down = attentive)", len(eps) == 0)
 
 # ---------- 2. zones: debounce, no calibration, validation ----------
@@ -123,7 +125,7 @@ sess, cal = pd.read_csv(f"{S}/session_example.csv"), pd.read_csv(f"{S}/calibrati
 check("session sample has the contract columns (+ optional person_present)", list(sess.columns)[:8] == ["timestamp", "student_id", "face_present",
       "pred_gaze_yaw", "pred_gaze_pitch", "face_w_rel", "face_cx_rel", "face_cy_rel"])
 check("calibration sample has the contract columns and valid zones", list(cal.columns) == ["student_id", "zone", "pred_gaze_yaw", "pred_gaze_pitch"] and set(cal.zone) <= set(ZONES))
-dec, eps, summ = AttentionDecider().process_session(sess, cal)
+dec, eps, summ = AttentionDecider(rules=TimeRules(baseline_s=60)).process_session(sess, cal)   # sample data has a personal straight-ahead
 check("decision columns contain the contract columns", all(c in dec.columns for c in DECISION_COLS))
 check("state is visible|face_lost; status is one of 4; zone is a zone or unknown",
       set(dec.state) <= {"visible", "face_lost"} and set(dec.status) <= {"attentive", "looking_away", "inattentive", "not_visible"} and set(dec.zone) <= set(ZONES) | {"unknown"})

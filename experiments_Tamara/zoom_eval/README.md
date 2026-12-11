@@ -32,18 +32,24 @@ python experiments_Tamara/zoom_eval/compare_labels.py --labels <your folder>/dat
 
 | video | tiles | used | face found | attentive | episodes | note |
 |---|---|---|---|---|---|---|
-| online_001 | 25 | 21 | 97.2 % | 70.6 % | 13 | 4 tiles dropped: person changes |
-| online_002 | 9 | 9 | 99.9 % | 67.3 % | 10 | |
-| online_003 | 16 | 15 | 80.3 % | 74.4 % | 6 | crop window shifted; 3 tiles almost never show a face — fix layout and re-run |
-| online_004 | 10 | 10 | 99.3 % | 73.8 % | 8 | |
-| online_005 | 9 | 8 | 99.9 % | 81.6 % | 4 | |
-| online_006 | 25 | 24 | 96.8 % | 82.6 % | 6 | |
-| online_007 | 5 | 4 | 100 % | 97.9 % | 0 | |
+| online_001 | 25 | 21 | 97.2 % | 73.8 % | 13 | 4 tiles dropped: person changes |
+| online_002 | 9 | 9 | 99.9 % | 61.3 % | 7 | |
+| online_003 | 16 | 15 | 80.3 % | 42.8 % | 13 | crop window shifted; 3 tiles almost never show a face — fix layout and re-run |
+| online_004 | 10 | 10 | 99.3 % | 58.5 % | 9 | |
+| online_005 | 9 | 8 | 99.9 % | 76.9 % | 5 | |
+| online_006 | 25 | 24 | 96.8 % | 86.0 % | 5 | |
+| online_007 | 5 | 4 | 100 % | 98.1 % | 0 | |
 
-All 7 videos: 91 students (tiles), median 84.9 % attentive, 37 students with at least one episode,
-47 episodes, median episode 23 s (longest 89 s). Default time rules (episode after 10 s).
+All 7 videos: 91 students (tiles), median 83.2 % attentive, 42 students with at least one episode,
+52 episodes, median episode 29.5 s (longest 119 s). Default time rules: raw angles (no personal baseline), episode after 10 s.
 
-**Label check (only 22 human labels so far, all in online_004 — too few to report):** the system's "left" and
-"right" match the labels only after swapping left/right, so the labels and the system use opposite conventions.
-Decide one convention before correcting the rest. Small head turns labelled left/right are often "forward" for
-the system, because it only calls a turn "side" beyond 20° from the student's own straight-ahead.
+**Label check (T15, 238 human labels from online_004, `experiments_Tamara/labels/direction_labels.csv`):**
+
+| System setting | Direction correct | Attentive-or-not correct |
+|---|---|---|
+| personal baseline (first 60 visible s) | 42.0 % | 56.3 % |
+| **raw angles, no baseline (default since 11 Dec)** | **64.7 %** | **76.1 %** |
+
+Left/right: the labels and the system use the same convention (swapping gives 38.7 %). Results in `../results/T15/`.
+Students who keep one pose (e.g. always turned to the right) are "forward" with a baseline but "right" in the labels;
+the labels describe the head direction relative to the camera. One video only: development results, not a final test.

@@ -5,7 +5,7 @@ One code path for live use (`AttentionTracker.update(row)`) and offline evaluati
 
 | Step | Rule (default, all settable) |
 |---|---|
-| Baseline | each student's straight-ahead = median gaze of his first 60 visible seconds (webcams sit in different places) |
+| Baseline | default: raw angles (camera on top of the screen). Option `--baseline-s 60`: each student's straight-ahead = median gaze of the first 60 visible seconds (camera off to the side). Raw angles matched the human labels better (T15: 64.7 % vs 42.0 %) |
 | Direction | forward: within 20° sideways and ±15° up/down · **down** (more than 15° down, up to 35° sideways) · left / right: more than 20° sideways · up: more than 15° up · away: more than 60° sideways, or no face while the tile shows a person · not_visible: camera off / empty tile |
 | Attentive | forward and down = attentive (down = notebook, writing); left, right, up, away = not attentive; not_visible = neither, reported separately |
 | Smoothing | majority of the last 5 s (blinks, nods, single bad frames do not count) |

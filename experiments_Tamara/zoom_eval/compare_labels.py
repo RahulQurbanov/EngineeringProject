@@ -15,9 +15,8 @@ Inputs
               and the system's are from the student's, or the other way round). Run both ways once to check.
   --all       also use labels that are not human_review (default: human-reviewed labels only)
 
-Directions are compared as: forward, down, left, right, up, away.  The system's direction is measured
-against each student's own "straight ahead" (median of the first 60 visible seconds), so "Forward" in the
-labels should mean "looking at the screen", not "looking into the camera".
+Directions are compared as: forward, down, left, right, up, away.  By default the system uses the raw angles
+(forward = facing the camera); with --baseline-s 60 it measures against each student's own straight-ahead.
 """
 import argparse
 from pathlib import Path

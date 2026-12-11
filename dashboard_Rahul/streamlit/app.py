@@ -52,7 +52,7 @@ if source != "Open a finished run":
     d = TimeRules()
     side = st.sidebar.slider("Looking to the side above (degrees)", 5, 45, int(d.side_deg))
     on_s = st.sidebar.slider("Episode starts after (seconds of inattention)", 3, 30, int(d.on_s))
-    base_s = st.sidebar.slider("Straight-ahead = median of the first (seconds)", 10, 120, int(d.baseline_s))
+    base_s = st.sidebar.slider("Personal straight-ahead from the first (seconds, 0 = raw angles)", 0, 120, int(d.baseline_s))
     pitch_sign = st.sidebar.selectbox("Pitch sign (looking down is...)", ["negative (ABT model)", "positive"])
     rules = TimeRules(side_deg=side, on_s=on_s, baseline_s=base_s, pitch_sign=1.0 if pitch_sign.startswith("negative") else -1.0)
 

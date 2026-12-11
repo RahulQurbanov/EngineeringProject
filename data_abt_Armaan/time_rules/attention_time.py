@@ -40,7 +40,7 @@ class TimeRules:
     down_deg: float = 15.0        # pitch below baseline by more than this = looking down (notebook)
     down_side_deg: float = 35.0   # while looking down, sideways is allowed up to this (writing beside the laptop)
     away_deg: float = 60.0        # |yaw - baseline| above this = turned away
-    baseline_s: float = 60.0      # seconds of visible samples used for the student's straight-ahead direction
+    baseline_s: float = 0.0       # 0 = raw angles (camera on top of the screen); e.g. 60 = learn each student's straight-ahead from the first 60 visible s (camera off to the side). Default 0: better on the labelled Zoom video (T15)
     smooth_s: float = 5.0         # majority window
     on_s: float = 10.0            # continuous inattention needed to start an episode (DIPSER: see README)
     off_s: float = 5.0            # continuous attention needed to end an episode

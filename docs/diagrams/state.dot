@@ -19,7 +19,7 @@ digraph S {
     {rank=same; start; hist;}
   }
   nv [label="Not visible\n(grey)\nno face and no person:\ncamera off or left"];
-  start -> att [label="student first seen /\nbaseline = median gaze of\nthe first 60 visible s"];
+  start -> att [label="student first seen /\nraw gaze angles (optional:\nbaseline from first 60 visible s)"];
   inat -> nv [ltail=cluster_v, label="face and person lost\n/ no attention decision"];
   nv -> hist [label="face again\n/ resume previous state"];
   inat -> end [ltail=cluster_v, label="session ends\n/ open episode closed"];
