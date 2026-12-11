@@ -7,14 +7,14 @@ tile layout has to be written by hand and it adapts when Zoom changes the galler
 with a webcam strip, speaker view). A fixed layout from layouts.json can still be used with --layout-name.
 
   # screen (macOS: allow Terminal in System Settings > Privacy & Security > Screen Recording)
-  python time_rules/live_zoom.py --screen --model ../models/resnet50_gaze.onnx
-  python time_rules/live_zoom.py --screen --region 0,80,1440,800 ...     # only this part of the screen (pixels)
+  python experiments_Tamara/live_zoom_demo_tamara.py --screen --model ../models/resnet50_gaze.onnx
+  python experiments_Tamara/live_zoom_demo_tamara.py --screen --region 0,80,1440,800 ...     # only this part of the screen (pixels)
   # a recording, played as if it were live (same code path; good for rehearsing the demo)
-  python time_rules/live_zoom.py --video test_online_video.mov --model ../models/resnet50_gaze.onnx
+  python experiments_Tamara/live_zoom_demo_tamara.py --video test_online_video.mov --model ../models/resnet50_gaze.onnx
   # the laptop webcam (one or more people in front of it), same model and rules
-  python time_rules/live_zoom.py --camera 0 --model ../models/resnet50_gaze.onnx
+  python experiments_Tamara/live_zoom_demo_tamara.py --camera 0 --model ../models/resnet50_gaze.onnx
   # fixed tiles instead of automatic students
-  python time_rules/live_zoom.py --video online_005.mp4 --layout-file layouts.json --layout-name online_005.mp4 ...
+  python experiments_Tamara/live_zoom_demo_tamara.py --video online_005.mp4 --layout-file layouts.json --layout-name online_005.mp4 ...
 
 Window: q = stop. Writes <out>_session.csv, _decisions.csv, _episodes.csv, _summary.csv (+ _overlay.mp4 with --record).
 Colours: green attentive · amber looking away (< on_s so far) · red inattentive episode · grey not visible.
@@ -36,7 +36,8 @@ from pathlib import Path
 
 import cv2
 import joblib
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))                 # repo root
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'data_abt_Armaan' / 'time_rules'))  # zoom_session
 from data_abt_Armaan.src.extract_features import head_pose
 import numpy as np
 import pandas as pd

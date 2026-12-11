@@ -7,7 +7,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements_tamara.txt
 python data_abt_Armaan/download_gaze_model.py
-python data_abt_Armaan/time_rules/test_time_rules_tamara.py
+python experiments_Tamara/end_to_end/test_time_rules_tamara.py
 ```
 
 Copy the authorized local model files into their original paths:
@@ -17,7 +17,7 @@ The demo currently loads both even though direction rules control attention. Do 
 
 ```powershell
 New-Item -ItemType Directory -Force runs
-python data_abt_Armaan/time_rules/live_zoom_demo_tamara.py --camera 0 --model data_abt_Armaan/models/resnet50_gaze.onnx --attention-model experiments_Tamara/models/attention_model_tamara.joblib --layout-file experiments_Tamara/results/integration_test/webcam_layout_tamara.json --layout-name webcam --duration 90 --baseline-s 0 --side-deg 20 --up-deg 15 --down-deg 15 --record --out runs/webcam_demo
+python experiments_Tamara/live_zoom_demo_tamara.py --camera 0 --model data_abt_Armaan/models/resnet50_gaze.onnx --attention-model experiments_Tamara/models/attention_model_tamara.joblib --layout-file experiments_Tamara/results/integration_test/webcam_layout_tamara.json --layout-name webcam --duration 90 --baseline-s 0 --side-deg 20 --up-deg 15 --down-deg 15 --record --out runs/webcam_demo
 ```
 
 For authorized prerecorded input, replace `--camera 0` with `--video PATH`, remove `--duration 90`, and use `--layout-file experiments_Tamara/dataset/config/layouts_tamara.json --layout-name online_004.mp4` (only for that exact layout). Keep generated outputs local.

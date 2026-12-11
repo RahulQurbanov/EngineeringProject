@@ -39,6 +39,7 @@ python data_abt_Armaan/download_gaze_model.py                 # -> data_abt_Arma
 ```bash
 python data_abt_Armaan/time_rules/test_attention_time.py       # -> ok
 python decision_Rahul/AttentionDecider/test_decider.py         # -> all 44 checks passed
+python experiments_Tamara/end_to_end/test_time_rules_tamara.py  # -> 6/6 passed
 ```
 
 ## Run the demo

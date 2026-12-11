@@ -59,6 +59,7 @@ class _State:
     run_start: float | None = None
     in_episode: bool = False
     episode_start: float | None = None
+    last_visible_t: float | None = None            # time of the last visible sample (to detect camera-off gaps)
 
 
 def _num(x):
@@ -118,6 +119,14 @@ class AttentionTracker:
             st.base_time += dt if dt > 0 else 1.0
 
         raw = None if d == "not_visible" else d in ATTENTIVE_DIRECTIONS
+        # back after a camera-off / not-visible gap: start counting afresh, so looking away before and after the
+        # gap is not added up into one episode (an episode that was already running stays open)
+        if raw is not None:
+            if st.last_visible_t is not None and t - st.last_visible_t > r.max_gap_s:
+                st.window.clear()
+                if not st.in_episode:
+                    st.run_value, st.run_start = None, None
+            st.last_visible_t = t
         # smoothing: majority of the visible samples in the last smooth_s seconds
         if raw is not None:
             st.window.append((t, raw))
