@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=TB, fontname="Times New Roman", fontsize=14, nodesep=0.5, ranksep=0.45, bgcolor=white, pad=0.3];
+  node  [fontname="Times New Roman", fontsize=13, shape=component, style=filled, fillcolor=white, color="#333333", margin="0.15,0.08"];
+  edge  [fontname="Times New Roman", fontsize=11, color="#333333", arrowhead=vee];
+  src [label="«source»\nZoom gallery (screen)\n/ webcam / recording", shape=box, style="rounded,filled", fillcolor="#f4f4f4"];
+  subgraph cluster_p {
+    label="«executable» live_zoom.py  (or live_onnx_demo.py for one webcam)"; labeljust=l; style="rounded"; color="#666666";
+    cap  [label="Capture\nScreenSource / CameraSource /\nVideoSource (OpenCV, mss)"];
+    det  [label="Face detection\nRetinaFace (uniface)"];
+    trk  [label="StudentTracker\nfaces → students S01, S02 …"];
+    gaze [label="Gaze estimation\nL2CS-Net ResNet-50\n(ONNX Runtime)"];
+    dec  [label="Attention decider\nattention_time.py\nTimeRules, AttentionTracker"];
+    {rank=same; cap; det; trk;}
+    {rank=same; gaze; dec;}
+  }
+  {rank=same; live; out;}
+  {rank=same; ldb; rdb;}
+  live [label="«artifact»\nlive_decisions_<time>.csv\n(appended every second)", shape=note, fillcolor="#f4f4f4"];
+  out  [label="«artifact»\nsession / decisions /\nepisodes / summary CSV\n(docs/INTERFACES.md)", shape=note, fillcolor="#f4f4f4"];
+  ldb [label="Live dashboard\nlive_gaze_app.py\n(Streamlit)"];
+  rdb [label="Report dashboard\napp.py (Streamlit)"];
+  src -> cap  [label="frames"];
+  cap -> det  [label="frame, 1 per s"];
+  det -> trk  [label="face boxes"];
+  trk -> gaze [label="face crop\nper student"];
+  gaze -> dec [label="session row:\nyaw, pitch,\nface_present"];
+  trk -> dec  [label="person_present", style=dashed];
+  dec -> live [label="status per\nstudent"];
+  dec -> out  [label="on stop (q)"];
+  live -> ldb [label="read every 1 s", dir=back, arrowtail=vee, arrowhead=none];
+  out -> rdb  [label="upload\nsession.csv", dir=back, arrowtail=vee, arrowhead=none];
+}

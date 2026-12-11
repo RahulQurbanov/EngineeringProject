@@ -1,0 +1,5 @@
+method,accuracy
+RF position + gaze,0.815
+RF position only (= seat),0.836
+RF gaze only,0.532
+student's usual zone (majority of other blocks),0.74

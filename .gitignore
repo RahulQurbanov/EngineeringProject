@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.task
+
+# Video and participant data
+*.mp4
+*.avi
+*.mov
+face_crops/
+participant_clips/
+raw_datasets/
+
+# Generated output
+*.log
+
+# Temporary test CSVs
+capture_Raphael/samples/*_test.csv
+capture_Raphael/samples/t14_live_test.csv
+
+# Local test videos and their outputs (real people)
+capture_Raphael/zoom_local/
+zoom_local/
+*.jpg
+*.jpeg
+
+# Tamara: raw videos, crops and participant clips stay local (real, named people); figures (.png) and result CSVs are fine
+experiments_Tamara/**/data/
+experiments_Tamara/**/videos/
+experiments_Tamara/**/crops/
+# live demo outputs
+data_abt_Armaan/results/
+decision_Rahul/runs/*
+!decision_Rahul/runs/demo/
+runs/

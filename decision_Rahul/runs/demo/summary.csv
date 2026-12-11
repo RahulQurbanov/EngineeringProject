@@ -1,0 +1,4 @@
+student_id,visible_s,not_visible_s,attentive_pct,n_episodes,longest_episode_s,episode_time_s,episode_times
+S01,239.0,0.0,87.4,1,25.0,25.0,152-177s
+S02,239.0,0.0,91.6,1,20.0,20.0,122-142s
+S03,199.0,40.0,84.4,1,30.0,30.0,202-232s

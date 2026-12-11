@@ -1,0 +1,5 @@
+,pred notebook,pred other,pred phone,pred teacher
+true notebook,75,20,2,0
+true other,57,62,30,0
+true phone,3,51,33,0
+true teacher,24,1,2,0
