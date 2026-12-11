@@ -1,0 +1,30 @@
+{
+  "online_001.mp4": {
+    "mixed_tiles": [],
+    "review_status": "pending"
+  },
+  "online_002.mp4": {
+    "mixed_tiles": ["r1c3", "r2c3", "r3c1", "r3c2", "r3c3"],
+    "review_status": "sampled"
+  },
+  "online_003.mp4": {
+    "mixed_tiles": [],
+    "review_status": "pending"
+  },
+"online_004.mp4": {
+    "mixed_tiles": [],
+    "review_status": "sampled"
+},
+  "online_005.mp4": {
+    "mixed_tiles": [],
+    "review_status": "pending"
+  },
+  "online_006.mp4": {
+    "mixed_tiles": ["r1c2", "r2c1"],
+    "review_status": "unconfirmed"
+  },
+  "online_007.mp4": {
+    "mixed_tiles": [],
+    "review_status": "pending"
+  }
+}

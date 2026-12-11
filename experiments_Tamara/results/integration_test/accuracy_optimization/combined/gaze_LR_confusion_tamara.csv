@@ -1,0 +1,7 @@
+,forward,down,left,right,up,away
+forward,35,13,20,1,7,0
+down,1,12,8,6,2,0
+left,0,0,2,0,0,0
+right,6,12,0,27,19,0
+up,0,0,0,2,4,0
+away,0,0,0,0,0,0

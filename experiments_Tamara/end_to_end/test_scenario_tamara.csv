@@ -1,0 +1,13 @@
+start,end,expected_direction,action
+0,60,forward,Calibration
+60,80,forward,Look at screen
+80,100,down,Look at notebook
+100,105,left,Short glance
+105,120,forward,Return to screen
+120,145,left,Long left glance
+145,165,forward,Return to screen
+165,190,right,Long right glance
+190,210,forward,Return to screen
+210,235,up,Look up
+235,255,not_visible,Camera off
+255,280,forward,Return to screen
