@@ -1,0 +1,10 @@
+opencv-python==4.11.0.86
+numpy>=1.26,<3
+pandas>=2,<4
+matplotlib>=3.7,<4
+onnxruntime==1.32.0
+uniface==4.4.1
+scikit-learn
+joblib
+mss
+streamlit

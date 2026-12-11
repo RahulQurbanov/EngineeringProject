@@ -1,0 +1,6 @@
+human,count,accuracy
+down,39,0.154
+forward,105,0.733
+left,5,0.4
+right,83,0.205
+up,6,0.5

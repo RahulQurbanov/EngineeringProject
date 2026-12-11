@@ -32,16 +32,16 @@ python experiments_Tamara/zoom_eval/compare_labels.py --labels <your folder>/dat
 
 | video | tiles | used | face found | attentive | episodes | note |
 |---|---|---|---|---|---|---|
-| online_001 | 25 | 21 | 97.2 % | 70.6 % | 13 | 4 tiles dropped: person changes |
-| online_002 | 9 | 9 | 99.9 % | 67.3 % | 10 | |
-| online_003 | 16 | 15 | 80.3 % | 74.4 % | 6 | crop window shifted; 3 tiles almost never show a face — fix layout and re-run |
-| online_004 | 10 | 10 | 99.3 % | 73.8 % | 8 | |
-| online_005 | 9 | 8 | 99.9 % | 81.6 % | 4 | |
-| online_006 | 25 | 24 | 96.8 % | 82.6 % | 6 | |
+| online_001 | 25 | 21 | 97.2 % | 71.5 % | 9 | 4 tiles dropped: person changes |
+| online_002 | 9 | 9 | 99.9 % | 69.3 % | 6 | |
+| online_003 | 16 | 15 | 80.3 % | 74.8 % | 6 | crop window shifted; 3 tiles almost never show a face — fix layout and re-run |
+| online_004 | 10 | 10 | 99.3 % | 74.2 % | 5 | |
+| online_005 | 9 | 8 | 99.9 % | 82.1 % | 2 | |
+| online_006 | 25 | 24 | 96.8 % | 82.8 % | 5 | |
 | online_007 | 5 | 4 | 100 % | 97.9 % | 0 | |
 
-All 7 videos: 91 students (tiles), median 84.9 % attentive, 37 students with at least one episode,
-47 episodes, median episode 23 s (longest 89 s). Default time rules (episode after 10 s).
+All 7 videos: 91 students (tiles), median 84.9 % attentive, 31 students with at least one episode,
+33 episodes, median episode 26 s (longest 89 s).
 
 **Label check (only 22 human labels so far, all in online_004 — too few to report):** the system's "left" and
 "right" match the labels only after swapping left/right, so the labels and the system use opposite conventions.

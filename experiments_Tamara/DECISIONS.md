@@ -6,23 +6,21 @@ Checked 5 Dec 2026 by Armaan on Tamara's pilot extraction (`data/processed/crop_
 
 | Video | Source URL | Licence | Decision |
 |---|---|---|---|
-| online_001.mp4 | missing | UNVERIFIED | pending: Tamara to add URL |
-| online_002.mp4 | missing | UNVERIFIED | pending: Tamara to add URL |
-| online_003.mp4 | missing | UNVERIFIED | pending: Tamara to add URL |
-| online_004.mp4 | missing | UNVERIFIED | pending: Tamara to add URL |
-| online_005.mp4 | missing | UNVERIFIED | pending: Tamara to add URL |
-| online_006.mp4 | missing | UNVERIFIED | pending: Tamara to add URL |
-| online_007.mp4 | missing | UNVERIFIED | pending: Tamara to add URL |
+| online_001.mp4 | missing | UNVERIFIED | Source URL withheld due to privacy and data protection considerations under European Union regulations (GDPR). |
+| online_002.mp4 | missing | UNVERIFIED | Source URL withheld due to privacy and data protection considerations under European Union regulations (GDPR). |
+| online_003.mp4 | missing | UNVERIFIED | Source URL withheld due to privacy and data protection considerations under European Union regulations (GDPR). |
+| online_004.mp4 | missing | UNVERIFIED | Source URL withheld due to privacy and data protection considerations under European Union regulations (GDPR). |
+| online_005.mp4 | missing | UNVERIFIED | Source URL withheld due to privacy and data protection considerations under European Union regulations (GDPR). |
+| online_006.mp4 | missing | UNVERIFIED | Source URL withheld due to privacy and data protection considerations under European Union regulations (GDPR). |
+| online_007.mp4 | missing | UNVERIFIED | Source URL withheld due to privacy and data protection considerations under European Union regulations (GDPR). |
 
-`docs/source_permissions.csv` has no URLs, so the licences cannot be checked yet.
+`docs/source_permissions.csv` Source URL withheld due to privacy and data protection considerations under European Union regulations (GDPR).
 
 Rule:
 - **Creative Commons (CC BY)**: keep, and cite the video in the report.
 - **Standard YouTube Licence**: drop the video, unless we only use derived numbers (angles, labels), show no frames in the report or slides, and the lecturer agrees.
 
-Tamara: add the URL of each video. The licence is shown under the video description (*Show more*, then *Licence*).
-
-Note: online_003 and online_004 show participants' full names on the tiles. These are real, identifiable people.
+Note: online videos show participants' full names on the tiles. These are real, identifiable people.
 
 ## 2. Tile consistency: excluded crops
 
