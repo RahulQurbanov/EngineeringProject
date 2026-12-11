@@ -1,5 +1,0 @@
-student_id,visible_s,not_visible_s,attentive_pct,n_episodes,longest_episode_s,episode_time_s,episode_times
-S01,119.0,0.0,100.0,0,0.0,0,
-S02,119.0,0.0,91.6,0,0.0,0,
-S03,119.0,0.0,100.0,0,0.0,0,
-S04,119.0,0.0,100.0,0,0.0,0,
