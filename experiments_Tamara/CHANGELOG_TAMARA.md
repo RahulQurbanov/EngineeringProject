@@ -1,13 +1,7 @@
 # Tamara file changes
 
-- `data_abt_Armaan/time_rules/attention_time_corrected.py` -> `data_abt_Armaan/time_rules/attention_time_corrected_tamara.py`
-- `data_abt_Armaan/time_rules/attention_time_demo.py` -> `data_abt_Armaan/time_rules/attention_time_demo_tamara.py`
-- `data_abt_Armaan/time_rules/attention_time_final.py` -> `data_abt_Armaan/time_rules/attention_time_final_tamara.py`
-- `data_abt_Armaan/time_rules/live_zoom_corrected.py` -> `data_abt_Armaan/time_rules/live_zoom_corrected_tamara.py`
-- `data_abt_Armaan/time_rules/live_zoom_demo.py` -> `data_abt_Armaan/time_rules/live_zoom_demo_tamara.py`
-- `data_abt_Armaan/time_rules/live_zoom_final.py` -> `data_abt_Armaan/time_rules/live_zoom_final_tamara.py`
-- `data_abt_Armaan/time_rules/live_zoom_improved.py` -> `data_abt_Armaan/time_rules/live_zoom_improved_tamara.py`
-- `data_abt_Armaan/time_rules/test_time_rules.py` -> `data_abt_Armaan/time_rules/test_time_rules_tamara.py`
+- `data_abt_Armaan/time_rules/attention_time_demo_tamara.py — final corrected attention decision logic.`
+- `data_abt_Armaan/time_rules/live_zoom_demo_tamara.py — final webcam and multi-participant Zoom implementation.`
 - `experiments_Tamara/end_to_end/evaluate_session.py` -> `experiments_Tamara/end_to_end/evaluate_session_tamara.py`
 - `experiments_Tamara/end_to_end/test_scenario.csv` -> `experiments_Tamara/end_to_end/test_scenario_tamara.csv`
 - `experiments_Tamara/end_to_end/test_time_rules.py` -> `experiments_Tamara/end_to_end/test_time_rules_tamara.py`
