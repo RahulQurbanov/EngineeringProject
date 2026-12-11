@@ -1,0 +1,41 @@
+sequenceDiagram
+
+    actor P as Professor
+    participant LZ as live_zoom.py
+    participant SRC as Source<br/>(screen / webcam / file)
+    participant FD as RetinaFace
+    participant ST as StudentTracker
+    participant GZ as Gaze model<br/>(L2CS ONNX)
+    participant AT as AttentionTracker<br/>(time rules)
+    participant F as CSV files
+    participant D as Live dashboard
+    P->>LZ: start (--screen / --camera / --video)
+    loop about once per second
+        LZ->>SRC: read()
+        SRC-->>LZ: frame
+        LZ->>FD: detect faces(frame)
+        FD-->>LZ: face boxes
+        LZ->>ST: update(boxes, t)
+        ST-->>LZ: student IDs, layout changed?
+        loop for each student
+            alt face found
+                LZ->>GZ: gaze(face crop)
+                GZ-->>LZ: yaw, pitch
+            else no face
+                LZ->>LZ: person in the area? (turned away / camera off)
+            end
+            LZ->>AT: update(session row)
+            AT-->>LZ: direction, status
+            LZ->>F: append row to live_decisions_<time>.csv
+        end
+        LZ->>LZ: draw coloured boxes in the window
+    end
+    loop every 1 s
+        D->>F: read newest live_decisions file
+        F-->>D: rows
+        D-->>P: status, % attentive, episodes per student
+    end
+    P->>LZ: press q
+    LZ->>AT: run_session(all rows)
+    AT-->>LZ: decisions, episodes, summary
+    LZ->>F: write session, decisions, episodes, summary CSV

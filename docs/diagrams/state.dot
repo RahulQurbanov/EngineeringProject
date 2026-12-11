@@ -1,0 +1,26 @@
+digraph S {
+  graph [rankdir=LR, compound=true, fontname="Times New Roman", fontsize=14, nodesep=0.6, ranksep=0.9, bgcolor=white, pad=0.3];
+  node  [fontname="Times New Roman", fontsize=13, shape=box, style="rounded,filled", fillcolor=white, color="#333333", margin="0.18,0.1"];
+  edge  [fontname="Times New Roman", fontsize=11.5, color="#333333", arrowhead=vee];
+  end   [shape=doublecircle, label="", width=0.16, style=filled, fillcolor="#222222"];
+  subgraph cluster_v {
+    label="Visible  (face or person in view)"; labeljust=l; labelloc=t; style="rounded"; color="#333333"; fontsize=13;
+    start [shape=circle, label="", width=0.22, style=filled, fillcolor="#222222"];
+    hist [shape=circle, label="H", width=0.32, fontsize=12];
+    att [label="Attentive\n(green)\nforward or down"];
+    away [label="Looking away\n(amber)\nside, up or away\nfor less than 10 s"];
+    inat [label="Inattentive\n(red)\nepisode running"];
+    att -> away  [label="majority of last 5 s =\nleft / right / up / away"];
+    away -> att  [label="majority of last 5 s =\nforward / down"];
+    away -> inat [label="inattentive for 10 s\n/ episode starts"];
+    inat -> inat [label="attentive < 5 s"];
+    inat -> att  [label="attentive for 5 s\n/ episode ends", constraint=false];
+    hist -> att [style=invis];
+    {rank=same; start; hist;}
+  }
+  nv [label="Not visible\n(grey)\nno face and no person:\ncamera off or left"];
+  start -> att [label="student first seen /\nbaseline = median gaze of\nthe first 60 visible s"];
+  inat -> nv [ltail=cluster_v, label="face and person lost\n/ no attention decision"];
+  nv -> hist [label="face again\n/ resume previous state"];
+  inat -> end [ltail=cluster_v, label="session ends\n/ open episode closed"];
+}
