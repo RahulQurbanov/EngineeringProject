@@ -1,0 +1,91 @@
+group,value,method,target,binary,n,correct,accuracy,macro_f1
+overall,all,raw_gaze,reference,False,745,708,0.9503355704697987,0.8406879872912629
+overall,all,raw_gaze,reference,True,745,736,0.9879194630872483,0.9876298131649782
+overall,all,corrected_gaze,reference,False,745,726,0.974496644295302,0.9158158777077764
+overall,all,corrected_gaze,reference,True,745,733,0.9838926174496644,0.9835533577641398
+overall,all,head_pose,reference,False,745,566,0.7597315436241611,0.4929730528414624
+overall,all,head_pose,reference,True,745,593,0.7959731543624161,0.7957785087719298
+overall,all,demo,reference,False,745,708,0.9503355704697987,0.8406879872912629
+overall,all,demo,reference,True,745,736,0.9879194630872483,0.9876298131649782
+overall,all,ml_attention,reference,True,745,430,0.5771812080536913,0.5464244504618382
+overall,all,head_pose,head_reference,False,745,676,0.9073825503355705,0.5868072794574452
+scenario,Combined movement,raw_gaze,reference,False,251,249,0.9920318725099602,0.7430081602373888
+scenario,Combined movement,raw_gaze,reference,True,251,250,0.9960159362549801,0.499001996007984
+scenario,Combined movement,corrected_gaze,reference,False,251,249,0.9920318725099602,0.7430081602373888
+scenario,Combined movement,corrected_gaze,reference,True,251,250,0.9960159362549801,0.499001996007984
+scenario,Combined movement,head_pose,reference,False,251,205,0.8167330677290837,0.4198415170075089
+scenario,Combined movement,head_pose,reference,True,251,209,0.8326693227091634,0.4543478260869565
+scenario,Combined movement,demo,reference,False,251,249,0.9920318725099602,0.7430081602373888
+scenario,Combined movement,demo,reference,True,251,250,0.9960159362549801,0.499001996007984
+scenario,Combined movement,ml_attention,reference,True,251,57,0.22709163346613545,0.18506493506493507
+scenario,Combined movement,head_pose,head_reference,False,251,205,0.8167330677290837,0.4198415170075089
+scenario,Eyes only,raw_gaze,reference,False,110,101,0.9181818181818182,0.7392557201252854
+scenario,Eyes only,raw_gaze,reference,True,110,105,0.9545454545454546,0.8786139924961378
+scenario,Eyes only,corrected_gaze,reference,False,110,97,0.8818181818181818,0.7289051931674883
+scenario,Eyes only,corrected_gaze,reference,True,110,100,0.9090909090909091,0.7953869047619048
+scenario,Eyes only,head_pose,reference,False,110,0,0.0,0.0
+scenario,Eyes only,head_pose,reference,True,110,9,0.08181818181818182,0.07563025210084033
+scenario,Eyes only,demo,reference,False,110,101,0.9181818181818182,0.7392557201252854
+scenario,Eyes only,demo,reference,True,110,105,0.9545454545454546,0.8786139924961378
+scenario,Eyes only,ml_attention,reference,True,110,32,0.2909090909090909,0.27923387096774194
+scenario,Eyes only,head_pose,head_reference,False,110,110,1.0,1.0
+scenario,Head only,raw_gaze,reference,False,79,79,1.0,1.0
+scenario,Head only,raw_gaze,reference,True,79,79,1.0,1.0
+scenario,Head only,corrected_gaze,reference,False,79,79,1.0,1.0
+scenario,Head only,corrected_gaze,reference,True,79,79,1.0,1.0
+scenario,Head only,head_pose,reference,False,79,76,0.9620253164556962,0.6535424313202091
+scenario,Head only,head_pose,reference,True,79,76,0.9620253164556962,0.49032258064516127
+scenario,Head only,demo,reference,False,79,79,1.0,1.0
+scenario,Head only,demo,reference,True,79,79,1.0,1.0
+scenario,Head only,ml_attention,reference,True,79,38,0.4810126582278481,0.3247863247863248
+scenario,Head only,head_pose,head_reference,False,79,76,0.9620253164556962,0.6535424313202091
+scenario,Neutral,raw_gaze,reference,False,305,279,0.9147540983606557,0.3184931506849315
+scenario,Neutral,raw_gaze,reference,True,305,302,0.9901639344262295,0.4975288303130148
+scenario,Neutral,corrected_gaze,reference,False,305,301,0.9868852459016394,0.33113311331133116
+scenario,Neutral,corrected_gaze,reference,True,305,304,0.9967213114754099,0.49917898193760263
+scenario,Neutral,head_pose,reference,False,305,285,0.9344262295081968,0.3220338983050847
+scenario,Neutral,head_pose,reference,True,305,299,0.980327868852459,0.49503311258278143
+scenario,Neutral,demo,reference,False,305,279,0.9147540983606557,0.3184931506849315
+scenario,Neutral,demo,reference,True,305,302,0.9901639344262295,0.4975288303130148
+scenario,Neutral,ml_attention,reference,True,305,303,0.9934426229508196,0.49835526315789475
+scenario,Neutral,head_pose,head_reference,False,305,285,0.9344262295081968,0.3220338983050847
+participant,r1c1,raw_gaze,reference,False,230,224,0.9739130434782609,0.8715492957746479
+participant,r1c1,raw_gaze,reference,True,230,230,1.0,1.0
+participant,r1c1,corrected_gaze,reference,False,230,230,1.0,1.0
+participant,r1c1,corrected_gaze,reference,True,230,230,1.0,1.0
+participant,r1c1,head_pose,reference,False,230,182,0.7913043478260869,0.6426171632267303
+participant,r1c1,head_pose,reference,True,230,187,0.8130434782608695,0.8056019656019656
+participant,r1c1,demo,reference,False,230,224,0.9739130434782609,0.8715492957746479
+participant,r1c1,demo,reference,True,230,230,1.0,1.0
+participant,r1c1,ml_attention,reference,True,230,127,0.5521739130434783,0.5468197034911526
+participant,r1c1,head_pose,head_reference,False,230,207,0.9,0.8970821694964902
+participant,r1c2,raw_gaze,reference,False,217,216,0.9953917050691244,0.995435156776173
+participant,r1c2,raw_gaze,reference,True,217,216,0.9953917050691244,0.9950629081063864
+participant,r1c2,corrected_gaze,reference,False,217,216,0.9953917050691244,0.995435156776173
+participant,r1c2,corrected_gaze,reference,True,217,216,0.9953917050691244,0.9950629081063864
+participant,r1c2,head_pose,reference,False,217,147,0.6774193548387096,0.5349689526160114
+participant,r1c2,head_pose,reference,True,217,160,0.7373271889400922,0.7373271889400922
+participant,r1c2,demo,reference,False,217,216,0.9953917050691244,0.995435156776173
+participant,r1c2,demo,reference,True,217,216,0.9953917050691244,0.9950629081063864
+participant,r1c2,ml_attention,reference,True,217,124,0.5714285714285714,0.5592994562487716
+participant,r1c2,head_pose,head_reference,False,217,178,0.8202764976958525,0.6344321151040075
+participant,r2c1,raw_gaze,reference,False,161,156,0.968944099378882,0.7731550694919116
+participant,r2c1,raw_gaze,reference,True,161,160,0.9937888198757764,0.9937849835939008
+participant,r2c1,corrected_gaze,reference,False,161,156,0.968944099378882,0.7814220713073005
+participant,r2c1,corrected_gaze,reference,True,161,159,0.9875776397515528,0.9875733251003396
+participant,r2c1,head_pose,reference,False,161,128,0.7950310559006211,0.34658675905983705
+participant,r2c1,head_pose,reference,True,161,131,0.8136645962732919,0.8097826086956522
+participant,r2c1,demo,reference,False,161,156,0.968944099378882,0.7731550694919116
+participant,r2c1,demo,reference,True,161,160,0.9937888198757764,0.9937849835939008
+participant,r2c1,ml_attention,reference,True,161,87,0.5403726708074534,0.4508665191740413
+participant,r2c1,head_pose,head_reference,False,161,160,0.9937888198757764,0.9930654261963217
+participant,r2c2,raw_gaze,reference,False,137,112,0.8175182481751825,0.7320565897244974
+participant,r2c2,raw_gaze,reference,True,137,130,0.948905109489051,0.9472874182377837
+participant,r2c2,corrected_gaze,reference,False,137,124,0.9051094890510949,0.7880511050131302
+participant,r2c2,corrected_gaze,reference,True,137,128,0.9343065693430657,0.9309978174492137
+participant,r2c2,head_pose,reference,False,137,109,0.7956204379562044,0.3840050661786159
+participant,r2c2,head_pose,reference,True,137,115,0.8394160583941606,0.8199952221691352
+participant,r2c2,demo,reference,False,137,112,0.8175182481751825,0.7320565897244974
+participant,r2c2,demo,reference,True,137,130,0.948905109489051,0.9472874182377837
+participant,r2c2,ml_attention,reference,True,137,92,0.6715328467153284,0.5641569459172853
+participant,r2c2,head_pose,head_reference,False,137,131,0.9562043795620438,0.5265002259977134

@@ -1,0 +1,6 @@
+human,forward,down,left,right,up,away
+forward,33,7,5,8,6,0
+down,0,19,1,0,0,0
+left,1,1,16,0,2,1
+right,1,2,0,25,0,0
+up,0,0,0,0,20,0

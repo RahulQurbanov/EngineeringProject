@@ -1,0 +1,118 @@
+{
+    "online_001.mp4": {
+        "rows": 5,
+        "cols": 5,
+        "gallery_bounds": [
+            0,
+            0,
+            1,
+            1
+        ],
+        "omit": [
+            "r1c4",
+            "r5c3"
+        ],
+        "notes": "5x5 gallery; excluded changing participant and tile containing two people"
+    },
+    "online_002.mp4": {
+        "rows": 3,
+        "cols": 3,
+        "gallery_bounds": [
+            0,
+            0,
+            0.875,
+            1
+        ],
+        "notes": "Corrected right boundary; participant positions may change; excluded from demonstration"
+    },
+    "online_003.mp4": {
+        "rows": 4,
+        "cols": 4,
+        "gallery_bounds": [
+            0.015625,
+            0.009722,
+            0.98125,
+            0.988889
+        ],
+        "notes": "Corrected 4x4 gallery boundaries after visual inspection"
+    },
+    "online_004.mp4": {
+        "rows": 3,
+        "cols": 4,
+        "gallery_bounds": [
+            0,
+            0.125,
+            1,
+            0.875
+        ],
+        "omit": [
+            "r3c1",
+            "r3c4"
+        ],
+        "extra_tiles": {
+            "r3c2": [
+                0.25,
+                0.625,
+                0.5,
+                0.875
+            ],
+            "r3c3": [
+                0.5,
+                0.625,
+                0.75,
+                0.875
+            ]
+        },
+        "notes": "Ten camera tiles; first two rows contain four tiles each; last row contains two centered tiles"
+    },
+    "online_005.mp4": {
+        "rows": 3,
+        "cols": 3,
+        "gallery_bounds": [
+            0,
+            0,
+            0.88,
+            1
+        ],
+        "omit": [
+            "r3c1"
+        ],
+        "notes": "Excluded unstable participant position; excluded from demonstration"
+    },
+    "online_006.mp4": {
+        "rows": 5,
+        "cols": 5,
+        "gallery_bounds": [
+            0,
+            0,
+            1,
+            1
+        ],
+        "omit": [
+            "r5c5"
+        ],
+        "notes": "Excluded permanently inactive camera tile; temporary face absence handled by quality checks"
+    },
+    "online_007.mp4": {
+        "rows": 5,
+        "cols": 1,
+        "gallery_bounds": [
+            0.83,
+            0,
+            1,
+            1
+        ],
+        "notes": "Corrected right-hand camera strip boundary; low face resolution"
+    },
+    "demo_group1.mp4": {
+        "rows": 2,
+        "cols": 2,
+        "gallery_bounds": [
+            0,
+            0,
+            1,
+            1
+        ],
+        "omit": []
+    }
+}
