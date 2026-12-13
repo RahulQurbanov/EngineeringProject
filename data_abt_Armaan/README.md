@@ -28,7 +28,7 @@ python starter.py abt_dipser      # any ABT name; abt_gaze reports the error in 
 | `requirements.txt` | full requirements for a rebuild |
 | `ABTs/zoom_prelabels.csv` | gaze-model pre-labels of all Zoom crops for Tamara's review (Trello T8) |
 | `ABTs/time_window_dipser.csv` | DIPSER evaluation of the time rules |
-| `time_rules/` | **time rules** (direction, 5 s smoothing, 10 s episodes, per-student summary), tests, DIPSER evaluation, Zoom gallery reference (`zoom_session.py`) — see `time_rules/README.md` |
+| `time_rules/` | **time rules** - the one implementation used by the whole project (final E5 rules: direction per second, 10 s episodes, per-student summary), tests, DIPSER evaluation, Zoom gallery reference (`zoom_session.py`) — see `time_rules/README.md` |
 
 ## The ABTs
 

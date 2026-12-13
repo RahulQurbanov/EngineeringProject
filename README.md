@@ -91,7 +91,7 @@ All 7 of Tamara's Zoom recordings have been run through the pipeline: `experimen
 | Decision layer, dashboards | done, 44 checks pass |
 | Live webcam demo with time rules (ONNX) | done, tested on a recording; to be tried on each laptop camera |
 | Zoom: automatic students (`live_zoom.py`), live dashboard while it runs | done, tested on recordings; `--screen` still to try on a real call |
-| All 7 Zoom recordings through the pipeline | done: 91 students, results in `experiments_Tamara/results/zoom_runs/` |
+| All 7 Zoom recordings through the pipeline | done (13 Dec, final rules, Tamara's corrected layouts): 95 students, results in `experiments_Tamara/results/zoom_runs/` |
 | Original L2CS path (`capture/live.py`, `run_demo.py --source live`) | not part of the demo; the demo uses ONNX everywhere |
 | Scripted session, direction labels, lighting results | **Tamara: open** (`experiments_Tamara/README.md`) |
 | Known limits | IDs follow screen positions (a reshuffled gallery can swap IDs); looking down cannot tell writing from a phone |

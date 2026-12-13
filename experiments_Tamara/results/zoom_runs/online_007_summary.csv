@@ -1,5 +1,6 @@
-student_id,visible_s,not_visible_s,attentive_pct,n_episodes,longest_episode_s,episode_time_s,episode_times
-S01,119.0,0.0,97.5,0,0.0,0,
-S02,119.0,0.0,97.5,0,0.0,0,
-S03,119.0,0.0,100.0,0,0.0,0,
-S04,119.0,0.0,97.5,0,0.0,0,
+student_id,visible_s,not_visible_s,attentive_pct,calibration_s,n_episodes,longest_episode_s,episode_time_s,episode_times
+S01,119.0,0.0,96.6,0.0,0,0.0,0.0,
+S02,119.0,0.0,99.2,0.0,0,0.0,0.0,
+S03,119.0,0.0,100.0,0.0,0,0.0,0.0,
+S04,119.0,0.0,85.7,0.0,1,15.0,15.0,76-91s
+S05,63.0,56.0,44.4,0.0,1,16.0,16.0,103-119s

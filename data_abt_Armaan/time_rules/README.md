@@ -60,7 +60,10 @@ so it is the default; the dashboard keeps 10 / 15 / 30 s as a setting.
 - Desk cameras in DIPSER stand to the side of each student; the per-student baseline handles this
   (no camera-placement shortcut, unlike the random forest with face position, 0.354).
 
-## End-to-end demo on a real Zoom recording (`demo/`)
+## End-to-end demo on a real Zoom recording (`demo/`, first version of the rules)
+
+> Historical example made with the first version of the rules (60 s baseline, 5 s smoothing). The current results for all
+> seven recordings, with the final rules and Tamara's corrected layouts, are in `experiments_Tamara/zoom_eval/README.md`.
 
 `zoom_session.py` on Tamara's `online_005.mp4` (9 tiles, 120 s) → `demo/session_online_005.csv` (one row per tile per second,
 INTERFACES.md format + `person_present`, `tile_id`) → `attention_time.py` → decisions, episodes, summary:

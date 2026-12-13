@@ -1,15 +1,17 @@
 """
 Run the whole pipeline on every Zoom recording and make one results table.
 
-  python run_all_videos.py --videos data/videos --layouts config/layouts.json \
-      --model ../data_abt_Armaan/models/resnet50_gaze.onnx --out results/zoom_runs \
-      --excluded DECISIONS_excluded_crops.csv
+  python run_all_videos.py --videos data/videos --layouts experiments_Tamara/dataset/config/layouts_tamara.json \
+      --model data_abt_Armaan/models/resnet50_gaze.onnx --out experiments_Tamara/results/zoom_runs
+
+The tiles come from Tamara's corrected layouts (95 tiles; tiles whose person changes or whose camera is always off
+are already omitted there), so --excluded (the older T9 crop list) is no longer needed.
 
 Step 1 (slow, skipped if <video>_session.csv already exists): zoom_session.py, one student per tile
        (student_id S01.., tile name kept in tile_id so the result can be joined with the labels).
 Step 2: the time rules (attention_time.py) -> <video>_decisions / _episodes / _summary.csv
 Step 3: one table, all_videos_summary.csv, one row per video:
-       tiles, tiles_used (tiles whose person changes / camera off were dropped, from the T9 check),
+       tiles, tiles_used (= tiles unless --excluded is given),
        % of seconds with a face found, % attentive, episodes, median baseline offset.
 
 Only CSV files are written; videos and crops are never copied.
@@ -27,7 +29,7 @@ TR = next((p / "data_abt_Armaan" / "time_rules" for p in [HERE, *HERE.parents]
 sys.path.insert(0, str(TR))
 from attention_time import run_session, summarize  # noqa: E402
 
-UNRELIABLE = {"online_003": "crop window shifted (T9) - faces cut off; fix layout and re-run"}
+UNRELIABLE = {}   # online_003: crop window corrected in Tamara's layouts_tamara.json (12 Dec)
 
 
 def dropped_tiles(excluded_csv, video, max_share=0.5, crops_per_tile=12):

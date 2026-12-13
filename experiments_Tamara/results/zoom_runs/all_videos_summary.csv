@@ -1,8 +1,8 @@
 video,tiles,tiles_used,tiles_dropped,seconds,face_found_pct,attentive_pct,forward_or_down_pct,students_with_episode,episodes,note
-online_001,25,21,"r1c1,r1c4,r4c2,r5c3",120,97.2,73.8,72.5,11,13,
-online_002,9,9,,120,99.9,61.3,62.7,5,7,
-online_003,16,15,r3c3,120,80.3,42.8,47.3,10,13,crop window shifted (T9) - faces cut off; fix layout and re-run
-online_004,10,10,,120,99.3,58.5,62.4,7,9,
-online_005,9,8,r3c1,120,99.9,76.9,78.2,5,5,
-online_006,25,24,r5c5,120,96.8,86.0,82.8,4,5,
-online_007,5,4,r5c1,120,100.0,98.1,94.0,0,0,
+online_001,23,23,,120,97.5,72.7,74.4,5,6,
+online_002,9,9,,120,99.9,58.2,62.5,4,5,
+online_003,16,16,,120,97.6,60.2,64.0,4,5,
+online_004,10,10,,120,99.3,58.8,62.8,4,4,
+online_005,8,8,,120,99.9,76.4,78.3,1,1,
+online_006,24,24,,120,96.8,83.5,84.5,1,1,
+online_007,5,5,,120,90.5,82.1,83.8,2,2,

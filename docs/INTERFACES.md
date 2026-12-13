@@ -121,7 +121,7 @@ student_id,visible_s,not_visible_s,attentive_pct,n_episodes,longest_episode_s,ep
 
 - visible_s: seconds the student was visible (face, or a person in the tile).
 - not_visible_s: seconds with the camera off / empty tile (never counted as inattentive).
-- attentive_pct: percentage of the visible time that was attentive (after 5 s smoothing).
+- attentive_pct: percentage of the visible time that was attentive (majority of the last 5 s; the status and the episodes use the direction of each second).
 - n_episodes: number of inattentive episodes (at least on_s seconds, default 10 s).
 - longest_episode_s, episode_time_s: longest episode and total episode time in seconds.
 - episode_times: "start-end s" of every episode, separated by "; ".

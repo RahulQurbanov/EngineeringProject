@@ -6,7 +6,7 @@ The decision layer: session CSV in, decisions + episodes + summary out. Formats:
 
 | file | contains | task |
 |---|---|---|
-| `AttentionDecider/attention_time.py` | Armaan's time rules, unchanged: `TimeRules` (every setting), `AttentionTracker.update(row)` (direction, 5 s majority, episodes), `run_session`, `summarize` | time rules |
+| `AttentionDecider/attention_time.py` | pointer to the project's single time-rules module (`data_abt_Armaan/time_rules/attention_time.py`, final E5 rules): `TimeRules`, `AttentionTracker.update(row)` (direction per second, episodes), `run_session`, `summarize` | time rules |
 | `AttentionDecider/attention_decider.py` | `AttentionDecider` with `calibrate()`, `decide()`, `correct_gaze()`, `process_session()`, `close()`; zone = nearest calibration direction with a 2.5 s no-flicker rule; `face_lost`; no calibration -> zone `unknown` | prototype, stable decisions, time rules |
 | `AttentionDecider/run_demo.py` | the one command: `load_frames_function` (finds Raphael's `live.py`), `calibrate_live`, `run_session` (writes the 4 CSV files), `replay_frames`, command-line options (`--source`, `--calib`, `--side-deg`, `--on-s`, `--pitch-sign`, `--correct-gaze`, ...) | prototype |
 | `AttentionDecider/session_summary.py` | `load_decisions`, `with_dt`, `overview` (used by the dashboard) | dashboard |
