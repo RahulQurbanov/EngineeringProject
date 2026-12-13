@@ -22,8 +22,8 @@ Colours: green attentive · amber looking away (< on_s so far) · red inattentiv
 Automatic mode, how it works and its limits:
   - every cycle: RetinaFace on the whole frame -> faces (min size --min-face px) -> matched to the known students by
     distance (Hungarian-free greedy match, within 0.6 x face size); an unmatched face becomes a new student S01, S02 ...
-  - a student whose face is not found keeps his last box for --keep-s seconds: if that area still shows a person
-    (not a flat avatar) he counts as "away" (turned away), otherwise "not visible"; after --keep-s he is dropped
+  - a student whose face is not found keeps his last box for --keep-s seconds and is "not visible" (never
+    inattentive; an open episode is closed); after --keep-s he is dropped
   - IDs follow screen POSITIONS, not identities: if Zoom reshuffles the gallery, a student can get another ID.
     The window shows "layout changed" when most faces jump at once.
   - faces in a shared slide or photo are also faces: use --region to grab only the gallery / webcam strip.
@@ -278,7 +278,7 @@ def main():
                 live_w.writerow(d)
             s = row["student_id"]
             dt = 0 if s not in last_t else t - last_t[s]
-            away[s] = away.get(s, 0.0) + dt if d["attentive_smoothed"] == 0 else 0.0
+            away[s] = float(d.get("away_s") or 0.0)
             last_t[s] = t
             if fixed is None:                                        # box around the face, a bit larger
                 cx, cy, sz = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, max(b[2] - b[0], b[3] - b[1]) * 1.5

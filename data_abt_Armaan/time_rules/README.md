@@ -6,10 +6,10 @@ One code path for live use (`AttentionTracker.update(row)`) and offline evaluati
 | Step | Rule (default, all settable) |
 |---|---|
 | Baseline | default: raw angles (camera on top of the screen). Option `--baseline-s 60`: each student's straight-ahead = median gaze of the first 60 visible seconds (camera off to the side). Raw angles matched the human labels better (T15: 64.7 % vs 42.0 %) |
-| Direction | forward: within 20° sideways and ±15° up/down · **down** (more than 15° down, up to 35° sideways) · left / right: more than 20° sideways · up: more than 15° up · away: more than 60° sideways, or no face while the tile shows a person · not_visible: camera off / empty tile |
+| Direction | forward: within 20° sideways and ±15° up/down · **down** (more than 15° down, up to 35° sideways) · left / right: more than 20° sideways · up: more than 15° up · away: more than 60° sideways · not_visible: no face (camera off, empty tile, face out of view) |
 | Attentive | forward and down = attentive (down = notebook, writing); left, right, up, away = not attentive; not_visible = neither, reported separately |
-| Smoothing | majority of the last 5 s (blinks, nods, single bad frames do not count) |
-| Episode | starts after **10 s** of continuous inattention, ends after 5 s of attention again |
+| Per second | status and episodes use the direction of each second; the majority of the last 5 s is used only for % attentive in the summary |
+| Episode | starts after **10 s** of continuous inattention, ends after 5 s of attention again; a lost face or a gap > 3 s closes it |
 | Summary | per student: visible time, % attentive, episodes, longest episode, episode times, time not visible |
 
 Angles: pitch < 0 = looking down (checked on MPIIFaceGaze for `resnet50_gaze.onnx`); for another model check the sign

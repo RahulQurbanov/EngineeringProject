@@ -17,8 +17,8 @@ ICON = {"attentive": "🟢 attentive", "looking_away": "🟠 looking away", "ina
 
 st.set_page_config(page_title="Live Attention Dashboard", layout="wide")
 st.title("Live Classroom Attention")
-st.caption("Forward or down (notebook) = attentive · sideways, up or turned away = inattentive only after the episode "
-           "length (default 10 s) · camera off = not visible, never inattentive.")
+st.caption("Forward or down (notebook) = attentive · sideways, up or away = inattentive only after the episode "
+           "length (default 10 s) · no face (camera off, out of view) = not visible, never inattentive.")
 
 
 def newest(pattern):

@@ -76,6 +76,7 @@ person_present
 - face_present remains separate: 1 if a face is detected; 0 otherwise.
 - A person may be present even when face_present=0.
 - A tile with person_present=0 must not be counted as an inattentive student.
+- The final time rules (E5) do not use person_present: any row without a face is not visible, never inattentive.
 
 Extended header when person_present is included:
 

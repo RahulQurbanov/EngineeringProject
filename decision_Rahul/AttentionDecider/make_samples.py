@@ -13,7 +13,7 @@ BASE = {"S01": (10, -5), "S02": (-8, 0), "S03": (20, -10)}
 EVENTS = {
     "S01": [(0, 100, "forward"), (100, 105, "side"), (105, 150, "forward"), (150, 175, "up"), (175, 240, "forward")],   # 5 s glance ignored, 25 s lapse found
     "S02": [(0, 60, "forward"), (60, 120, "down"), (120, 140, "side"), (140, 200, "down"), (200, 240, "forward")],      # writing = attentive, 20 s lapse found
-    "S03": [(0, 80, "forward"), (80, 120, "camera_off"), (120, 200, "forward"), (200, 230, "turned_away"), (230, 240, "forward")],  # camera off not counted, turned away found
+    "S03": [(0, 80, "forward"), (80, 120, "camera_off"), (120, 200, "forward"), (200, 230, "turned_away"), (230, 240, "forward")],  # camera off and face out of view: not visible, not counted
 }
 OFFS = {"forward": (0, 0), "down": (0, -24), "up": (0, 25), "side": (32, 0)}
 rows = []

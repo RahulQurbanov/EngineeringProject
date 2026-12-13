@@ -70,7 +70,7 @@ check("camera off -> state face_lost, direction not_visible, attentive empty",
       and after(dec, 80).query("timestamp < 180").attentive.isna().all() and set(after(dec, 80).query("timestamp < 180").state) == {"face_lost"})
 check("camera-off time is reported separately (not_visible_s = 120)", abs(summ.not_visible_s.iloc[0] - 120) <= 2)
 dec, eps, summ = run(session([("turned_away", 30), ("forward", 20)]))
-check("face gone but person still in the picture (person_present=1) = away -> episode", len(eps) == 1 and "away" in set(dec.direction))
+check("face gone (even if person_present=1) = not visible, never an episode (final E5 rules)", len(eps) == 0 and "not_visible" in set(dec.direction))
 dec, eps, summ = run(session([("up", 30)]))
 check("an episode still open at the end of the session is closed", len(eps) == 1)
 dec, eps, summ = run(session([("up", 25), ("forward", 40)], step=1.3))
@@ -127,13 +127,13 @@ check("session sample has the contract columns (+ optional person_present)", lis
 check("calibration sample has the contract columns and valid zones", list(cal.columns) == ["student_id", "zone", "pred_gaze_yaw", "pred_gaze_pitch"] and set(cal.zone) <= set(ZONES))
 dec, eps, summ = AttentionDecider(rules=TimeRules(baseline_s=60)).process_session(sess, cal)   # sample data has a personal straight-ahead
 check("decision columns contain the contract columns", all(c in dec.columns for c in DECISION_COLS))
-check("state is visible|face_lost; status is one of 4; zone is a zone or unknown",
-      set(dec.state) <= {"visible", "face_lost"} and set(dec.status) <= {"attentive", "looking_away", "inattentive", "not_visible"} and set(dec.zone) <= set(ZONES) | {"unknown"})
+check("state is visible|face_lost; status is one of 4 (+ calibrating while a baseline is learned); zone is a zone or unknown",
+      set(dec.state) <= {"visible", "face_lost"} and set(dec.status) <= {"attentive", "looking_away", "inattentive", "not_visible", "calibrating"} and set(dec.zone) <= set(ZONES) | {"unknown"})
 check("one decision per session row", len(dec) == len(sess))
-check("sample: 3 episodes found (S01 25 s, S02 20 s, S03 30 s) and S03 camera-off 40 s not counted",
-      list(eps.sort_values("student_id").student_id) == ["S01", "S02", "S03"] and abs(summ.set_index("student_id").loc["S03", "not_visible_s"] - 40) <= 2)
+check("sample: 2 episodes found (S01 25 s, S02 20 s); S03 camera off 40 s + face turned out of view 30 s = 70 s not visible, no episode (E5 rules)",
+      list(eps.sort_values("student_id").student_id) == ["S01", "S02"] and abs(summ.set_index("student_id").loc["S03", "not_visible_s"] - 70) <= 2)
 check("episodes columns", list(eps.columns) == ["student_id", "start", "end", "duration_s"])
-check("summary columns", list(summ.columns) == ["student_id", "visible_s", "not_visible_s", "attentive_pct", "n_episodes", "longest_episode_s", "episode_time_s", "episode_times"])
+check("summary columns", list(summ.columns) == ["student_id", "visible_s", "not_visible_s", "attentive_pct", "calibration_s", "n_episodes", "longest_episode_s", "episode_time_s", "episode_times"])
 
 # ---------- 5. run_demo: replay writes all four files; live calibration with a fake camera ----------
 with tempfile.TemporaryDirectory() as tmp:
@@ -141,7 +141,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check("replay writes session, decision, episodes and summary CSV", all(os.path.exists(f"{tmp}/{f}") for f in ["session.csv", "decision.csv", "episodes.csv", "summary.csv"]))
     dc = load_decisions(f"{tmp}/decision.csv"); ov = overview(dc, "S03")
     check("decision.csv written by run_demo: contract columns, attentive is 1/0/empty", list(dc.columns) == DECISION_COLS and set(dc.attentive.dropna()) <= {0.0, 1.0})
-    check("dashboard overview: S03 not-visible share about 17% (40 of 240 s)", 0.14 <= ov["not_visible_share"] <= 0.19)
+    check("dashboard overview: S03 not-visible share about 29% (70 of 240 s: camera off + face out of view)", 0.26 <= ov["not_visible_share"] <= 0.32)
     check("replay: timestamps start at 0", pd.read_csv(f"{tmp}/session.csv").timestamp.min() == 0)
 
 target = {"z": "slides"}

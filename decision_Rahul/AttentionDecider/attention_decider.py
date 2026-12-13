@@ -10,13 +10,14 @@ Contract: docs/INTERFACES.md
 Two independent parts per row:
   ZONE       where the student looks (slides, teacher, notebook, phone, other) = nearest calibration direction of THIS
              student, switched only after `min_zone_switch_s` (no flicker). No calibration -> "unknown".
-  ATTENTION  attention_time.AttentionTracker (Armaan's time rules): direction relative to the student's own straight-ahead
-             (forward / down / left / right / up / away / not_visible), forward and down = attentive, majority over 5 s,
-             episode after 10 s of continuous inattention (ends after 5 s of attention), camera off = not_visible (never inattentive).
+  ATTENTION  attention_time.AttentionTracker (the project's time rules, final E5 version): direction per second
+             (forward / down / left / right / up / away / not_visible), forward and down = attentive,
+             episode after 10 s of continuous inattention (ends after 5 s of attention), no face = not_visible (never
+             inattentive; a lost face closes an open episode).
              This REPLACES the old symmetric threshold rule, which counted looking down (notebook) as inattentive.
 
-face_present = 0 -> state "face_lost", zone "unknown". Without the optional column `person_present` this is "not_visible"
-(attentive empty, not counted). With person_present = 1 the student is still in the picture but turned away -> direction "away".
+face_present = 0 -> state "face_lost", zone "unknown", direction "not_visible" (attentive empty, not counted).
+The optional column `person_present` is kept in the session file but does not change the decision.
 Gaze correction is OFF by default; when on it is applied identically to calibration and session data, inside its trained range only.
 """
 import os
