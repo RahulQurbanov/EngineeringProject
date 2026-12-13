@@ -1,0 +1,3 @@
+,images,mean_error_deg,median_error_deg
+no calibration (all images),2728,9.97846097304252,8.611644288257974
+per-person offset (held-out 80%),2173,8.030244921836104,6.947924261029747

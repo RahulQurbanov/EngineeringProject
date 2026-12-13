@@ -1,0 +1,6 @@
+,median_error_deg,mean_error_deg
+"head direction, raw",22.096209146903547,23.287647063238357
+"head direction, one global offset",16.493087878749943,17.601237359919896
+"head direction, per-person offset (calibration)",13.92035452179304,15.524269668641276
+no input: each person's average gaze,10.947376463237246,11.209530075121446
+"L2CS-Net (paper, MPIIFaceGaze leave-one-out)",,3.92

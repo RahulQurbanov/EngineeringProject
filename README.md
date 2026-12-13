@@ -83,7 +83,7 @@ All 7 of Tamara's Zoom recordings have been run through the pipeline: `experimen
 - **Never commit** videos, face crops, participant clips, raw datasets or model weights: they show real, named people or are licensed. `.gitignore` blocks the usual file types; check `git status` before every commit.
 - Formats between parts: only as written in `docs/INTERFACES.md`.
 
-## Status (10 December)
+## Status (13 December)
 
 | Part | Status |
 |---|---|
@@ -93,5 +93,6 @@ All 7 of Tamara's Zoom recordings have been run through the pipeline: `experimen
 | Zoom: automatic students (`live_zoom.py`), live dashboard while it runs | done, tested on recordings; `--screen` still to try on a real call |
 | All 7 Zoom recordings through the pipeline | done (13 Dec, final rules, Tamara's corrected layouts): 95 students, results in `experiments_Tamara/results/zoom_runs/` |
 | Original L2CS path (`capture/live.py`, `run_demo.py --source live`) | not part of the demo; the demo uses ONNX everywhere |
-| Scripted session, direction labels, lighting results | **Tamara: open** (`experiments_Tamara/README.md`) |
+| Controlled four-person session (E5), direction labels (E3), lighting (E4) | done: `experiments_Tamara/results/E5/` (incl. bootstrap CIs), `experiments_Tamara/results/zoom_runs/t15_*` (incl. CIs), `experiments_Tamara/results/E4_final_rules/` |
+| Gaze error and head pose vs gaze (E1, E2) | done: summary tables in `data_abt_Armaan/evidence/E1_E2/` |
 | Known limits | IDs follow screen positions (a reshuffled gallery can swap IDs); looking down cannot tell writing from a phone |

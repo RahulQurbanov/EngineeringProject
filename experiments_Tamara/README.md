@@ -63,7 +63,7 @@ python data_abt_Armaan/time_rules/test_attention_time.py              # must pri
 
 ## 2. Lighting (Trello T16)
 
-The card is Done, but the results are not in the repo yet. Add your script and the results table to `lighting/`.
+Done. The script is `lighting/lighting_experiment_tamara.py`; the results with the final time rules (Table 5.5 of the report) are in `results/E4_final_rules/` and are produced by `zoom_eval/e4_final_rules.py`.
 If you need to (re)measure: record 1 minute each with normal light, dim light and a window behind you, then for each:
 ```bash
 python data_abt_Armaan/time_rules/live_zoom.py --video experiments_Tamara/lighting/videos/dim.mp4 \
