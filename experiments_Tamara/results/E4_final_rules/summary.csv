@@ -1,0 +1,4 @@
+condition,observations,face_found_pct,visible_s,attentive_pct,episodes,longest_episode_s
+normal,221,100.0,59.2,54.3,1,22.0
+dim,231,100.0,59.4,67.7,0,0.0
+backlight,226,100.0,59.2,56.3,0,0.0

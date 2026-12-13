@@ -1,0 +1,7 @@
+method,binary,n,accuracy_pct,ci95_low,ci95_high,per_participant_min,per_participant_max
+raw_gaze,False,745,95.03,92.1,97.6,81.8,99.5
+raw_gaze,True,745,98.79,97.4,99.7,94.9,100.0
+corrected_gaze,False,745,97.45,95.3,99.1,90.5,100.0
+corrected_gaze,True,745,98.39,96.4,99.7,93.4,100.0
+head_pose,False,745,75.97,68.8,83.0,67.7,79.6
+ml_attention,True,745,57.72,50.1,65.5,54.0,67.2
